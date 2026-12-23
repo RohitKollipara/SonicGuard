@@ -1,0 +1,13 @@
+numpy
+scipy
+librosa
+soundfile
+scikit-learn
+torch
+onnx
+onnxscript
+onnxruntime
+streamlit
+matplotlib
+tqdm
+pytest
