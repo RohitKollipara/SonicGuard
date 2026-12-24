@@ -22,7 +22,7 @@ class MatMulExport(nn.Module):
 
     def __init__(self, ae):
         super().__init__()
-        self.layers = list(ae.net)
+        self.layers = nn.ModuleList(ae.net)
 
     def forward(self, x):
         for layer in self.layers:
