@@ -6,6 +6,27 @@ from .features import load_audio, log_mel, stack_frames
 from .model import build_model
 
 
+def summarize_errors(err: np.ndarray, context: int, n_mels: int):
+    """Return the clip score, time-aligned error map, and per-frame errors."""
+    n = err.shape[0]
+    err3 = err.reshape(n, context, n_mels)
+    frame_scores = err.mean(axis=1)
+    emap = np.zeros((n_mels, n + context - 1), dtype=err.dtype)
+    cnt = np.zeros(n + context - 1, dtype=np.float32)
+    for c in range(context):
+        emap[:, c:c + n] += err3[:, c, :].T
+        cnt[c:c + n] += 1
+    emap /= np.maximum(cnt, 1)
+
+    k = max(1, int(len(frame_scores) * 0.05))
+    top_frame_score = float(np.mean(np.sort(frame_scores)[-k:]))
+    band_means = err3.mean(axis=(0, 1))
+    band_count = min(8, len(band_means))
+    top_band_score = float(np.mean(np.sort(band_means)[-band_count:]))
+    clip_score = 0.6 * top_frame_score + 0.4 * top_band_score
+    return clip_score, emap, frame_scores
+
+
 class Scorer:
     def __init__(self, ckpt_path):
         ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
@@ -28,16 +49,8 @@ class Scorer:
         mel = log_mel(y)
         ctx, n_mels = self.cfg["context"], self.cfg["n_mels"]
         err = self.frame_errors(stack_frames(mel, ctx))          # (n, ctx*n_mels)
-        frame_scores = err.mean(axis=1)
-        n = err.shape[0]
-        emap = np.zeros_like(mel)
-        cnt = np.zeros(mel.shape[1], dtype=np.float32)
-        err3 = err.reshape(n, ctx, n_mels)
-        for c in range(ctx):
-            emap[:, c:c + n] += err3[:, c, :].T
-            cnt[c:c + n] += 1
-        emap /= np.maximum(cnt, 1)
-        return float(frame_scores.mean()), mel, emap, frame_scores
+        clip_score, emap, frame_scores = summarize_errors(err, ctx, n_mels)
+        return clip_score, mel, emap, frame_scores
 
     def score_file(self, path) -> float:
         return self.score_audio(load_audio(path))[0]

@@ -12,6 +12,7 @@ from . import config as C
 from .data import get_split
 from .features import clip_vectors
 from .model import build_model, count_params
+from .score import summarize_errors
 
 
 def main():
@@ -60,8 +61,12 @@ def main():
         model.train()
         idx = torch.randperm(len(x_tr))
         total = 0.0
-        for i in range(0, len(idx), C.BATCH_SIZE):
-            b = x_tr[idx[i:i + C.BATCH_SIZE]]
+        batches = [idx[i:i + C.BATCH_SIZE] for i in range(0, len(idx), C.BATCH_SIZE)]
+        if len(batches) > 1 and len(batches[-1]) == 1:
+            batches[-1] = torch.cat((batches[-2][-1:], batches[-1]))
+            batches[-2] = batches[-2][:-1]
+        for batch_indices in batches:
+            b = x_tr[batch_indices]
             opt.zero_grad()
             loss = loss_fn(model(b), b)
             loss.backward()
@@ -74,13 +79,15 @@ def main():
             print(f"epoch {ep + 1:3d}  train {total / len(x_tr):.4f}  val {val:.4f}")
 
     # Default alert threshold: percentile of clip scores on the training clips
-        model.eval()
-        with torch.no_grad():
-            clip_scores = []
+    model.eval()
+    with torch.no_grad():
+        clip_scores = []
         for v in per_clip:
             xn = torch.from_numpy(((v - mean) / std).astype(np.float32))
-            clip_scores.append(float(((model(xn) - xn) ** 2).mean()))
-        threshold = float(np.percentile(clip_scores, C.THRESHOLD_PERCENTILE))
+            err = ((model(xn) - xn) ** 2).detach().numpy()
+            clip_score, _, _ = summarize_errors(err, C.CONTEXT, C.N_MELS)
+            clip_scores.append(clip_score)
+    threshold = float(np.percentile(clip_scores, C.THRESHOLD_PERCENTILE))
 
     C.MODELS_DIR.mkdir(exist_ok=True)
     out = C.MODELS_DIR / f"ae_{args.machine}_{args.machine_id}.pt"
