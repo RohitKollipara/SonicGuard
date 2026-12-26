@@ -1161,7 +1161,7 @@
           if (state.scans.length > 10) state.scans.pop();
           switchView("detect");
         } catch (_) {
-          alert("Could not reach FastAPI backend at /api/score. Make sure uvicorn app.api:app is running.");
+          alert("Could not reach FastAPI backend at /api/score. Make sure uvicorn app.main:app is running.");
         } finally {
           lbl.textContent = "Upload .wav";
           e.target.value = "";

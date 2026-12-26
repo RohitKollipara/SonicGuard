@@ -34,7 +34,7 @@ BatchNorm Dense Autoencoder (320 → 128 → 64 → 8 → 64 → 128 → 320) [1
 MSE Reconstruction Error → Clip Anomaly Score + 64×T Error Heatmap + Dominant Fault Band (Hz)
         │
         ▼
-FastAPI Backend (app/api.py) ──► SonicGuard Dashboard (index.html)
+FastAPI Backend (app/main.py) ──► SonicGuard Dashboard (index.html)
 ```
 
 ---
@@ -184,7 +184,7 @@ pytest -q tests
 ```text
 SonicGuard/
 ├── app/
-│   └── api.py                 # FastAPI backend (/api/models, /api/score, /api/dataset, /api/results, /api/report)
+│   └── main.py                # FastAPI backend (/api/models, /api/score, /api/dataset, /api/results, /api/report)
 ├── data/                      # MIMII .wav files (ignored in git) + feature cache
 ├── models/                    # Trained PyTorch (.pt) and ONNX FP32/INT8 (.onnx) checkpoints
 ├── results/                   # Measured metrics_*.json, robustness_*.json, edge_*.json, summary_*.csv
