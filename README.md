@@ -72,48 +72,48 @@ All metrics below were measured locally on held-out test clips and compared agai
 
 ### 1. Standard Industrial Benchmark — MIMII `0 dB` Fan (`2,950` test clips)
 
-| Machine ID | Test Clips | Autoencoder ROC-AUC | Autoencoder pAUC (0.1) | Baseline ROC-AUC | Baseline pAUC (0.1) | AUC Gain |
-|---|---:|---:|---:|---:|---:|---:|
-| `id_00` | 814 | 0.6277 | 0.5086 | 0.6269 | 0.5050 | +0.0008 |
-| `id_02` | 718 | **0.9469** | 0.7713 | 0.7989 | 0.6047 | +0.1480 |
-| `id_04` | 696 | **0.8670** | 0.6407 | 0.6776 | 0.5249 | +0.1894 |
-| `id_06` | 722 | **0.9904** | **0.9494** | 0.8185 | 0.6138 | +0.1719 |
-| **Average** | **2,950** | **0.8580** | **0.7175** | **0.7305** | **0.5621** | **+0.1275** |
+| Machine ID        |      Test Clips | Autoencoder ROC-AUC | Autoencoder pAUC (0.1) | Baseline ROC-AUC | Baseline pAUC (0.1) |          AUC Gain |
+| ----------------- | --------------: | ------------------: | ---------------------: | ---------------: | ------------------: | ----------------: |
+| `id_00`         |             814 |              0.6277 |                 0.5086 |           0.6269 |              0.5050 |           +0.0008 |
+| `id_02`         |             718 |    **0.9469** |                 0.7713 |           0.7989 |              0.6047 |           +0.1480 |
+| `id_04`         |             696 |    **0.8670** |                 0.6407 |           0.6776 |              0.5249 |           +0.1894 |
+| `id_06`         |             722 |    **0.9904** |       **0.9494** |           0.8185 |              0.6138 |           +0.1719 |
+| **Average** | **2,950** |    **0.8580** |       **0.7175** | **0.7305** |    **0.5621** | **+0.1275** |
 
 ### 2. Extreme-Noise Stress Test — MIMII `-6 dB` Fan (`2,950` test clips)
 
-| Machine ID | Test Clips | Autoencoder ROC-AUC | Autoencoder pAUC (0.1) | Baseline ROC-AUC | Baseline pAUC (0.1) | AUC Gain |
-|---|---:|---:|---:|---:|---:|---:|
-| `id_00` | 814 | 0.5406 | 0.4980 | 0.5388 | 0.5054 | +0.0018 |
-| `id_02` | 718 | **0.7536** | 0.6020 | 0.6051 | 0.5196 | +0.1485 |
-| `id_04` | 696 | **0.6278** | 0.5036 | 0.4788 | 0.4864 | +0.1490 |
-| `id_06` | 722 | **0.8811** | **0.7365** | 0.5834 | 0.5089 | +0.2977 |
-| **Average** | **2,950** | **0.7008** | **0.5850** | **0.5515** | **0.5051** | **+0.1493** |
+| Machine ID        |      Test Clips | Autoencoder ROC-AUC | Autoencoder pAUC (0.1) | Baseline ROC-AUC | Baseline pAUC (0.1) |          AUC Gain |
+| ----------------- | --------------: | ------------------: | ---------------------: | ---------------: | ------------------: | ----------------: |
+| `id_00`         |             814 |              0.5406 |                 0.4980 |           0.5388 |              0.5054 |           +0.0018 |
+| `id_02`         |             718 |    **0.7536** |                 0.6020 |           0.6051 |              0.5196 |           +0.1485 |
+| `id_04`         |             696 |    **0.6278** |                 0.5036 |           0.4788 |              0.4864 |           +0.1490 |
+| `id_06`         |             722 |    **0.8811** |       **0.7365** |           0.5834 |              0.5089 |           +0.2977 |
+| **Average** | **2,950** |    **0.7008** |       **0.5850** | **0.5515** |    **0.5051** | **+0.1493** |
 
 ### 3. Noise Robustness (`-6 dB` `fan id_06` + Synthetic White Noise)
 
-| Extra White Noise SNR | Autoencoder ROC-AUC | Baseline ROC-AUC |
-|---|---:|---:|
-| Clean (`-6 dB` dataset as-is) | **0.8530** | 0.5834 |
-| `+20 dB` | **0.8959** | 0.5647 |
-| `+10 dB` | **0.8866** | 0.5687 |
-| `0 dB` | **0.7136** | 0.6521 |
-| `-5 dB` | 0.5028 | 0.7167 |
+| Extra White Noise SNR           | Autoencoder ROC-AUC | Baseline ROC-AUC |
+| ------------------------------- | ------------------: | ---------------: |
+| Clean (`-6 dB` dataset as-is) |    **0.8530** |           0.5834 |
+| `+20 dB`                      |    **0.8959** |           0.5647 |
+| `+10 dB`                      |    **0.8866** |           0.5687 |
+| `0 dB`                        |    **0.7136** |           0.6521 |
+| `-5 dB`                       |              0.5028 |           0.7167 |
 
 ### 4. Edge Optimization & ONNX INT8 Quantization
 
 Measured on a laptop CPU restricted to **1 execution thread** (`intra_op_num_threads=1`) to simulate a constrained edge device:
 
-| Metric | Value (`fan_0db_id_00`) |
-|---|---|
-| Trainable Parameters | `100,808` |
-| PyTorch Checkpoint (`.pt`) | `411.2 KB` |
-| ONNX FP32 Model Size | `399.8 KB` |
-| **ONNX INT8 Model Size** | **`113.9 KB`** (**71.5% reduction**, < 1 MB) |
-| Model Inference Latency — FP32 (10s clip, 1 thread) | `2.489 ms` |
-| **Model Inference Latency — INT8 (10s clip, 1 thread)** | **`2.108 ms`** |
-| Mean Score Drift (INT8 vs. FP32) | `0.00014` |
-| Feature Extraction Time (10s clip) | `579.08 ms` |
+| Metric                                                         | Value (`fan_0db_id_00`)                                  |
+| -------------------------------------------------------------- | ---------------------------------------------------------- |
+| Trainable Parameters                                           | `100,808`                                                |
+| PyTorch Checkpoint (`.pt`)                                   | `411.2 KB`                                               |
+| ONNX FP32 Model Size                                           | `399.8 KB`                                               |
+| **ONNX INT8 Model Size**                                 | **`113.9 KB`** (**71.5% reduction**, < 1 MB) |
+| Model Inference Latency — FP32 (10s clip, 1 thread)           | `2.489 ms`                                               |
+| **Model Inference Latency — INT8 (10s clip, 1 thread)** | **`2.108 ms`**                                     |
+| Mean Score Drift (INT8 vs. FP32)                               | `0.00014`                                                |
+| Feature Extraction Time (10s clip)                             | `579.08 ms`                                              |
 
 *Note: All edge latencies were benchmarked on a laptop CPU limited to 1 thread. Physical Raspberry Pi deployment with a USB microphone is planned for Round 2 (offline demonstration).*
 
@@ -162,10 +162,11 @@ python -m src.export --machine synthetic_fan --id id_00
 ### Launch the SonicGuard Dashboard
 
 ```bash
-uvicorn app.api:app --reload --port 8000
+uvicorn app.main:app --reload --port 8000
 ```
 
 Open **http://127.0.0.1:8000** in your browser:
+
 - Select any trained model (`ae_fan_0db_id_06`, `ae_fan_id_06`, etc.) from the top dropdown.
 - Pick a real `[NORMAL]` or `[ABNORMAL]` test clip from the dataset selector, or upload any `.wav` file.
 - Open **Model Results & Benchmarks** in the sidebar to view live ROC-AUC tables, baseline comparisons, noise-robustness curves, and INT8 edge telemetry.
