@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SonicGuard — Edge-Optimized Acoustic Anomaly Detection</title>
+  <title>SonicGuard — Edge Acoustic Anomaly Detection</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
+      height: 100%;
       margin: 0;
+      overflow: hidden;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: #F4F6F9;
+      background-color: #F4F6FA;
       color: #0F172A;
-      overflow-x: hidden;
     }
 
     .ui-card {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      border-radius: 12px;
+      border-radius: 14px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
@@ -36,9 +37,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.15rem 0.55rem;
+      padding: 0.18rem 0.6rem;
       border-radius: 9999px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 600;
     }
 
@@ -46,34 +47,33 @@
       width: 100%;
       text-align: left;
       display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: #475569;
       background: transparent;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
     .nav-btn:hover {
       background: #F1F5F9;
       color: #0F172A;
     }
     .nav-btn.active {
-      background: #EFF6FF;
+      background: linear-gradient(135deg, #EFF6FF 0%, #EEF2FF 100%);
       border-color: #BFDBFE;
       color: #1D4ED8;
-    }
-    .nav-btn.active .nav-sub {
-      color: #3B82F6;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
     }
 
     .ctrl-btn {
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
       font-weight: 600;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
@@ -81,110 +81,30 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .ctrl-btn:hover { background: #F8FAFC; }
+    .ctrl-btn:hover { background: #F8FAFC; border-color: #94A3B8; }
 
-    /* Lock app shell to viewport height with independent scrollbars */
-    html, body { height: 100%; overflow: hidden; }
-
-    /* Sleek thin scrollbars for both left sidebar & right main pane */
     #appSidebar, #mainScrollPane {
       scrollbar-width: thin;
       scrollbar-color: #CBD5E1 transparent;
     }
     #appSidebar::-webkit-scrollbar,
-    #mainScrollPane::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
+    #mainScrollPane::-webkit-scrollbar { width: 6px; height: 6px; }
     #appSidebar::-webkit-scrollbar-thumb,
-    #mainScrollPane::-webkit-scrollbar-thumb {
-      background-color: #CBD5E1;
-      border-radius: 9999px;
-    }
-    body.dark #appSidebar::-webkit-scrollbar-thumb,
-    body.dark #mainScrollPane::-webkit-scrollbar-thumb {
-      background-color: #334155;
-    }
+    #mainScrollPane::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 9999px; }
 
-    /* Draggable vertical resize handle */
-    #sidebarResizer {
-      width: 6px;
-      cursor: col-resize;
-      background: transparent;
-      position: relative;
-      flex-shrink: 0;
-      transition: background 0.15s ease;
-      z-index: 20;
-    }
-    #sidebarResizer:hover,
-    #sidebarResizer.dragging {
-      background: rgba(37, 99, 235, 0.28);
-    }
-    #sidebarResizer::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 2px;
-      height: 36px;
-      border-radius: 9999px;
-      background: #CBD5E1;
-    }
-    #sidebarResizer:hover::after,
-    #sidebarResizer.dragging::after {
-      background: #2563EB;
-    }
-    body.dark #sidebarResizer::after { background: #404040; }
-
-    /* Compact rail state when dragged small -> right side expands to full screen */
-    #appSidebar.collapsed {
-      padding-left: 0.5rem !important;
-      padding-right: 0.5rem !important;
-    }
-    #appSidebar.collapsed .sidebar-hide-on-collapse {
-      display: none !important;
-    }
-    #appSidebar.collapsed .nav-btn {
-      justify-content: center;
-      padding: 0.65rem 0.4rem;
-    }
-    #appSidebar.collapsed .nav-label {
-      display: none !important;
-    }
-    #appSidebar.collapsed #sidebarHeader {
-      justify-content: center;
-      padding-left: 0;
-      padding-right: 0;
-    }
-    #printReportSection { display: none; }
-
-    /* Dark Mode Overrides */
-    body.dark {
-      background-color: #000000;
-      color: #F1F5F9;
-    }
-    body.dark #appSidebar {
-      background: #0A0A0A !important;
-      border-color: #262626 !important;
-    }
-    body.dark .ui-card {
-      background: #111111;
-      border-color: #262626;
-    }
+    /* Dark Mode */
+    body.dark { background-color: #090D16; color: #F1F5F9; }
+    body.dark #appSidebar { background: #0F172A !important; border-color: #1E293B !important; }
+    body.dark header { background: #0F172A !important; border-color: #1E293B !important; }
+    body.dark .ui-card { background: #111827; border-color: #1F2937; }
     body.dark .nav-btn { color: #94A3B8; }
-    body.dark .nav-btn:hover { background: #171717; color: #F1F5F9; }
+    body.dark .nav-btn:hover { background: #1E293B; color: #F8FAFC; }
     body.dark .nav-btn.active {
-      background: rgba(37, 99, 235, 0.18);
-      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.45);
       color: #93C5FD;
     }
-    body.dark .nav-btn.active .nav-sub { color: #60A5FA; }
-    body.dark .ctrl-btn {
-      background: #141414;
-      border-color: #2E2E2E;
-      color: #E2E8F0;
-    }
+    body.dark .ctrl-btn { background: #1E293B; border-color: #334155; color: #E2E8F0; }
     body.dark .text-slate-900,
     body.dark .text-slate-800,
     body.dark .text-slate-700 { color: #F1F5F9 !important; }
@@ -193,514 +113,420 @@
     body.dark .bg-white,
     body.dark .bg-slate-50,
     body.dark .bg-slate-100 {
-      background-color: #171717 !important;
-      border-color: #2E2E2E !important;
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
       color: #E2E8F0 !important;
     }
     body.dark .border-slate-100,
     body.dark .border-slate-200,
-    body.dark .border-slate-300 { border-color: #262626 !important; }
-    body.dark .bg-emerald-50 { background-color: rgba(22, 163, 74, 0.16) !important; border-color: rgba(22, 163, 74, 0.4) !important; }
-    body.dark .text-emerald-800, body.dark .text-emerald-700 { color: #4ADE80 !important; }
-    body.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.16) !important; border-color: rgba(217, 119, 6, 0.4) !important; }
-    body.dark .text-amber-700 { color: #FBBF24 !important; }
-    body.dark .bg-red-50 { background-color: rgba(220, 38, 38, 0.16) !important; border-color: rgba(220, 38, 38, 0.4) !important; }
+    body.dark .border-slate-300 { border-color: #1F2937 !important; }
+    body.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+    body.dark .text-emerald-800, body.dark .text-emerald-700 { color: #34D399 !important; }
+    body.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.16) !important; border-color: rgba(239, 68, 68, 0.4) !important; }
     body.dark .text-red-800, body.dark .text-red-700 { color: #F87171 !important; }
-    body.dark .bg-blue-50 { background-color: rgba(37, 99, 235, 0.16) !important; border-color: rgba(37, 99, 235, 0.4) !important; }
-    body.dark .text-blue-800 { color: #93C5FD !important; }
+    body.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.16) !important; border-color: rgba(245, 158, 11, 0.4) !important; }
+    body.dark .text-amber-700 { color: #FBBF24 !important; }
+    body.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.16) !important; border-color: rgba(59, 130, 246, 0.4) !important; }
+    body.dark .text-blue-800, body.dark .text-blue-700 { color: #93C5FD !important; }
     body.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(99, 102, 241, 0.4) !important; }
     body.dark .text-indigo-800 { color: #A5B4FC !important; }
   </style>
 </head>
 <body class="h-screen overflow-hidden">
-  <div id="appShell" class="flex flex-row h-screen w-full overflow-hidden">
-    <!-- Persistent Left Sidebar -->
-    <aside id="appSidebar" class="no-print shrink-0 bg-white border-r border-slate-200 flex flex-col p-3.5 h-screen overflow-y-auto overflow-x-hidden" style="width: 240px;">
-      <div id="sidebarHeader" class="flex items-center gap-2.5 px-1 pb-3 border-b border-slate-100">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+  <div class="flex flex-row h-screen w-full overflow-hidden">
+    <!-- Clean 3-Tab Sidebar -->
+    <aside id="appSidebar" class="shrink-0 w-60 bg-white border-r border-slate-200 flex flex-col p-4 h-screen overflow-y-auto">
+      <div class="flex items-center gap-3 px-1 pb-4 border-b border-slate-100">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
           SG
         </div>
-        <div class="sidebar-hide-on-collapse min-w-0">
-          <div class="text-sm font-extrabold text-slate-900 leading-tight truncate">SonicGuard</div>
-          <div class="text-[10px] font-medium text-slate-500 truncate">Edge Acoustic Telemetry</div>
+        <div class="min-w-0">
+          <div class="text-base font-extrabold text-slate-900 leading-tight truncate">SonicGuard</div>
+          <div class="text-[11px] font-medium text-slate-500 truncate">Acoustic Edge AI</div>
         </div>
       </div>
 
-      <div id="edgeDeviceBadge" class="sidebar-hide-on-collapse mt-3 mb-3 px-2.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-semibold text-slate-700 truncate">
-        Active Model: ae_fan_id_00
+      <div id="edgeDeviceBadge" class="mt-3 mb-4 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 truncate">
+        Model: ae_fan_id_00
       </div>
 
-      <nav class="flex-1 space-y-1 mt-2">
-        <button type="button" class="nav-btn active" data-view="overview" title="Dashboard">
-          <span class="mt-0.5 text-sm leading-none">▦</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Dashboard</span>
-          </span>
+      <nav class="flex-1 space-y-1.5">
+        <button type="button" class="nav-btn active" data-view="detect">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold shrink-0">◉</span>
+          <div class="flex flex-col leading-tight">
+            <span>Detect</span>
+            <span class="text-[10px] font-medium text-slate-400">Live audio &amp; heatmaps</span>
+          </div>
         </button>
 
-        <button type="button" class="nav-btn" data-view="p1" title="Minimalist Operator Executive Overview">
-          <span class="mt-0.5 text-sm leading-none">◎</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Minimalist Operator Executive Overview</span>
-          </span>
+        <button type="button" class="nav-btn" data-view="results">
+          <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold shrink-0">★</span>
+          <div class="flex flex-col leading-tight">
+            <span>Model Results</span>
+            <span class="text-[10px] font-medium text-slate-400">0 dB &amp; -6 dB benchmarks</span>
+          </div>
         </button>
 
-        <button type="button" class="nav-btn" data-view="p2" title="Live Spectral Waterfall & Audio Scope">
-          <span class="mt-0.5 text-sm leading-none">∿</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Live Spectral Waterfall &amp; Audio Scope</span>
-          </span>
-        </button>
-
-        <button type="button" class="nav-btn" data-view="p3" title="Edge Hardware & ONNX/LiteRT Model Telemetry">
-          <span class="mt-0.5 text-sm leading-none">▤</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Edge Hardware &amp; ONNX/LiteRT Model Telemetry</span>
-          </span>
-        </button>
-
-        <button type="button" class="nav-btn" data-view="p4" title="Time-Series Anomaly Timeline & Incident Audit Log">
-          <span class="mt-0.5 text-sm leading-none">◷</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Time-Series Anomaly Timeline &amp; Incident Audit Log</span>
-          </span>
-        </button>
-
-        <button type="button" class="nav-btn" data-view="results" title="Model Results & Benchmarks">
-          <span class="mt-0.5 text-sm leading-none">★</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">Model Results &amp; Benchmarks</span>
-          </span>
-        </button>
-
-        <button type="button" class="nav-btn" data-view="grid" title="All 4 Views">
-          <span class="mt-0.5 text-sm leading-none">⊞</span>
-          <span class="nav-label flex flex-col leading-tight">
-            <span class="font-bold">All 4 Views</span>
-          </span>
+        <button type="button" class="nav-btn" data-view="edge">
+          <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">⚡</span>
+          <div class="flex flex-col leading-tight">
+            <span>Edge Metrics</span>
+            <span class="text-[10px] font-medium text-slate-400">ONNX INT8 &amp; reports</span>
+          </div>
         </button>
       </nav>
 
-      <div class="sidebar-hide-on-collapse pt-3 mt-3 border-t border-slate-100 space-y-2">
+      <div class="pt-4 mt-4 border-t border-slate-100 space-y-2">
+        <div class="px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-800 leading-snug">
+          <strong>100% Offline Edge Engine</strong><br/>
+          Normal-only DenseAE · INT8 ONNX
+        </div>
         <button id="themeToggleBtn" type="button" class="ctrl-btn w-full">☾ Dark Theme</button>
       </div>
     </aside>
 
-    <!-- Draggable Resize Bar -->
-    <div id="sidebarResizer" class="no-print" title="Drag left or right to resize sidebar"></div>
-
-    <!-- Main Content Area (Independent Scroll Pane) -->
+    <!-- Main Content Area -->
     <div id="mainScrollPane" class="flex-1 min-w-0 h-screen overflow-y-auto overflow-x-hidden flex flex-col">
-      <!-- Top Status Header -->
-      <header class="no-print sticky top-0 z-10 bg-white border-b border-slate-200 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Top Control Header -->
+      <header class="sticky top-0 z-10 bg-white border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
             <span id="connDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="connStatus">Edge Status: Checking FastAPI Backend...</span>
+            <span id="connStatus">Connecting to SonicGuard FastAPI...</span>
           </div>
           <div class="text-xs sm:text-sm text-slate-600 mt-0.5 truncate">
-            Current Machine: <strong id="ovMachine" class="text-slate-900">Centrifugal Pump #3</strong>
+            Active Source: <strong id="ovMachine" class="text-slate-900">ae_fan_id_00</strong>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="modelSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm">
-            <option value="ae_fan_id_00">ae_fan_id_00 (MIMII)</option>
-            <option value="ae_fan_id_02">ae_fan_id_02 (MIMII)</option>
-            <option value="ae_fan_id_04">ae_fan_id_04 (MIMII)</option>
-            <option value="ae_fan_id_06">ae_fan_id_06 (MIMII)</option>
-            <option value="ae_synthetic_fan_id_00">ae_synthetic_fan_id_00 (Smoke Test)</option>
+          <select id="modelSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">
+            <option value="ae_fan_0db_id_06">ae_fan_0db_id_06</option>
+            <option value="ae_fan_id_00">ae_fan_id_00</option>
           </select>
 
-          <select id="datasetClipSelect" class="hidden bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm max-w-[210px]" title="Pick a clip directly from data/ folder">
-            <option value="">Dataset Clip (auto)...</option>
+          <select id="datasetClipSelect" class="hidden bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm max-w-[230px]" title="Pick a real clip from your local data/ folder">
+            <option value="">Pick dataset clip...</option>
           </select>
 
-          <label class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer shadow-sm">
+          <label class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer shadow-sm transition">
             <span id="wavLabel">Upload .wav</span>
             <input id="wavInput" type="file" accept=".wav,audio/*" class="hidden" />
           </label>
 
-          <div class="hidden xl:flex items-center gap-3 pl-2 ml-1 border-l border-slate-200 text-[11px] tabular">
-            <div><span class="text-slate-400">Model:</span> <strong class="text-slate-900">124 KB INT8</strong></div>
-            <div><span class="text-slate-400">Inference:</span> <strong id="hdrMs" class="text-slate-900">25 ms</strong></div>
-            <div><span class="text-slate-400">Health:</span> <strong id="hdrHealth" class="text-emerald-600">98.4%</strong></div>
+          <div class="hidden xl:flex items-center gap-3 pl-3 ml-1 border-l border-slate-200 text-[11px] tabular">
+            <div><span class="text-slate-400">INT8:</span> <strong id="hdrSize" class="text-emerald-700">113.9 KB</strong></div>
+            <div><span class="text-slate-400">Latency:</span> <strong id="hdrMs" class="text-slate-900">25 ms</strong></div>
+            <div><span class="text-slate-400">Health:</span> <strong id="hdrHealth" class="text-emerald-600">96.2%</strong></div>
           </div>
         </div>
       </header>
 
-      <div class="p-4 sm:p-5 space-y-5 w-full">
-        <!-- OVERVIEW PAGE (Default) -->
-        <section id="panel-overview" class="space-y-4">
-          <!-- 4 KPI Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-            <div class="ui-card p-3.5 flex items-center justify-between gap-3">
+      <div class="p-5 space-y-5 w-full max-w-[1440px]">
+
+        <!-- ==================== TAB 1: DETECT (DEFAULT) ==================== -->
+        <section id="panel-detect" class="space-y-4">
+          <!-- Clear Verdict Banner -->
+          <div id="verdictBanner" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="flex items-center gap-3">
+              <span id="verdictDot" class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
               <div>
-                <div class="text-[11px] font-medium text-slate-500">Machine Health Index</div>
-                <div id="ovHealth" class="text-2xl font-extrabold text-emerald-600 tabular mt-0.5">98.4%</div>
-                <div id="ovHealthSub" class="text-[10px] text-slate-500 mt-0.5">Optimal Operating Condition</div>
+                <div id="verdictTitle" class="text-sm font-extrabold tracking-tight">NORMAL OPERATING CONDITION</div>
+                <div id="verdictSub" class="text-xs opacity-90">Select a dataset clip or upload a .wav file above to run live reconstruction scoring.</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold tabular">
+              <span id="verdictBadge" class="px-3 py-1 rounded-full bg-white/80 border border-emerald-300 text-emerald-800">0.88× Threshold</span>
+            </div>
+          </div>
+
+          <!-- 4 Compact KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div class="ui-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Machine Health</div>
+                <div id="ovHealth" class="text-2xl font-extrabold text-emerald-600 tabular mt-1">96.2%</div>
+                <div id="ovHealthSub" class="text-[11px] text-slate-500 mt-0.5">Within baseline</div>
               </div>
               <canvas id="ovRingCanvas" style="width:58px;height:58px;" height="58"></canvas>
             </div>
 
-            <div class="ui-card p-3.5 flex flex-col justify-between">
-              <div class="flex items-start justify-between">
-                <div>
-                  <div class="text-[11px] font-medium text-slate-500">Edge Inference Latency</div>
-                  <div id="ovLatency" class="text-2xl font-extrabold text-slate-900 tabular mt-0.5">25 ms</div>
-                </div>
-                <canvas id="ovLatSpark" style="width:78px;height:36px;" height="36"></canvas>
-              </div>
-              <div class="text-[10px] text-slate-500 mt-1">ONNX INT8 footprint: 124 KB</div>
-            </div>
-
-            <div class="ui-card p-3.5 flex flex-col justify-between">
+            <div class="ui-card p-4 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-medium text-slate-500">Anomaly Score (MSE)</div>
-                <div class="flex items-baseline gap-1.5 mt-0.5 tabular">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Anomaly Score (MSE)</div>
+                <div class="flex items-baseline gap-1.5 mt-1 tabular">
                   <span id="ovScore" class="text-2xl font-extrabold text-slate-900">0.8120</span>
-                  <span id="ovThr" class="text-[11px] text-slate-500">/ 0.9200 Thr</span>
+                  <span id="ovThr" class="text-xs text-slate-500">/ 0.9200 Thr</span>
                 </div>
               </div>
-              <div class="mt-2">
+              <div class="mt-2.5">
                 <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div id="ovScoreBar" class="h-full bg-blue-600 rounded-full transition-all duration-200" style="width: 44%;"></div>
                 </div>
-                <div id="ovRatio" class="text-[10px] text-slate-500 mt-1 tabular">0.88× threshold</div>
               </div>
             </div>
 
-            <div class="ui-card p-3.5 flex flex-col justify-between">
-              <div class="flex items-start justify-between">
-                <div>
-                  <div class="text-[11px] font-medium text-slate-500">Dominant Band</div>
-                  <div id="ovHz" class="text-2xl font-extrabold text-slate-900 tabular mt-0.5">~1040 Hz</div>
-                </div>
-                <canvas id="ovSplSpark" style="width:78px;height:36px;" height="36"></canvas>
+            <div class="ui-card p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Dominant Fault Band</div>
+                <div id="ovHz" class="text-2xl font-extrabold text-indigo-700 tabular mt-1">~1040 Hz</div>
               </div>
-              <div class="text-[10px] text-slate-500 mt-1">Peak reconstruction error frequency</div>
+              <div class="text-[11px] text-slate-500 mt-1">Peak reconstruction error frequency</div>
+            </div>
+
+            <div class="ui-card p-4 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Clip Processing Time</div>
+                <div id="ovLatency" class="text-2xl font-extrabold text-slate-900 tabular mt-1">25 ms</div>
+              </div>
+              <div id="ovFootprintNote" class="text-[11px] text-emerald-700 font-medium mt-1">ONNX INT8: 113.9 KB (100,808 params)</div>
             </div>
           </div>
 
-          <!-- 3-Graph Live Diagnostic Strip -->
-          <div class="ui-card p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-sm font-bold text-slate-900">Real-Time Acoustic Analysis &amp; Log-Mel Diagnostics</div>
-              <div class="text-[11px] font-medium text-slate-500 tabular">Pre-emphasis: <span id="ovPreEmph">0.00</span> · Mel Bins: 64 · SR: <span id="ovSr">16,000 Hz</span></div>
+          <!-- 3 Diagnostic Plots + Inline Threshold Slider -->
+          <div class="ui-card p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-100">
+              <div>
+                <div class="text-sm font-bold text-slate-900">Acoustic Diagnostics &amp; Explainable Error Map</div>
+                <div class="text-[11px] text-slate-500">16 kHz · 64 Log-Mel Bins · 5-Frame Context Stacking · MSE Reconstruction</div>
+              </div>
+
+              <!-- Inline Threshold Slider -->
+              <div class="flex flex-wrap items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+                <label for="thrSlider" class="text-xs font-semibold text-slate-700">Alert Threshold:</label>
+                <input id="thrSlider" type="range" min="0.20" max="2.50" step="0.01" value="0.92" class="w-36 accent-red-500 cursor-pointer" />
+                <span id="thrSliderVal" class="text-xs font-extrabold text-red-600 tabular w-12 text-right">0.9200</span>
+                <button id="resetThrBtn" type="button" class="text-[11px] font-semibold text-blue-600 hover:underline ml-1">Auto</button>
+              </div>
             </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-xl border border-slate-200" style="background:#FFFFFF !important;color:#0F172A !important;">
               <div class="min-w-0">
-                <div class="text-[11px] font-semibold text-center mb-1" style="color:#0F172A !important;">Log-mel spectrogram</div>
-                <canvas id="diagMelCanvas" height="190"></canvas>
+                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">1. Log-Mel Spectrogram</div>
+                <canvas id="diagMelCanvas" height="210"></canvas>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] font-semibold text-center mb-1" style="color:#0F172A !important;">Where it sounds unusual</div>
-                <canvas id="diagErrCanvas" height="190"></canvas>
+                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">2. Where It Sounds Unusual (Error Map)</div>
+                <canvas id="diagErrCanvas" height="210"></canvas>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] font-semibold text-center mb-1" style="color:#0F172A !important;">Score over time</div>
-                <canvas id="diagScoreCanvas" height="190"></canvas>
+                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">3. Anomaly Score Over Time</div>
+                <canvas id="diagScoreCanvas" height="210"></canvas>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Row: Fault Diagnosis & Recent Alert Log -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="ui-card lg:col-span-5 p-4 space-y-2.5">
-              <div class="text-sm font-bold text-slate-900">Real-Time Fault Diagnosis</div>
-              <div class="space-y-2 text-[11px]">
-                <div>
-                  <div class="flex justify-between mb-0.5"><span class="font-medium text-slate-600">Normal Profile</span><span id="diagNormalPct" class="font-bold tabular">96.2%</span></div>
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="diagNormalBar" class="h-full bg-emerald-500 rounded-full" style="width:96%;"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-0.5"><span class="font-medium text-slate-600">Bearing Wear / Tonal</span><span id="diagFaultPct" class="font-bold tabular">2.1%</span></div>
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="diagFaultBar" class="h-full bg-amber-500 rounded-full" style="width:2%;"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-0.5"><span class="font-medium text-slate-600">Broadband Noise (-6 dB)</span><span id="diagNoisePct" class="font-bold tabular">1.7%</span></div>
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="diagNoiseBar" class="h-full bg-blue-500 rounded-full" style="width:2%;"></div></div>
-                </div>
+          <!-- Recent Scans Table -->
+          <div class="ui-card p-4 overflow-x-auto">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="text-sm font-bold text-slate-900">Recent Audio Scans</div>
+              <button type="button" data-jump="edge" class="text-xs font-semibold text-blue-600 hover:underline">Export Reports →</button>
+            </div>
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-100 uppercase text-[10px]">
+                  <th class="py-2">Status</th>
+                  <th class="py-2">Model &amp; Clip</th>
+                  <th class="py-2">Score</th>
+                  <th class="py-2">Threshold</th>
+                  <th class="py-2">Peak Band</th>
+                </tr>
+              </thead>
+              <tbody id="recentScansBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: MODEL RESULTS ==================== -->
+        <section id="panel-results" class="hidden space-y-5">
+          <div class="ui-card p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Model Results &amp; Benchmarks (MIMII Fan)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Live evaluation metrics loaded from <code>results/metrics_*.json</code> and <code>results/robustness_*.json</code>.</p>
               </div>
-              <div id="ovDiagText" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-snug">
-                Healthy baseline operation. Reconstruction error stays within trained limits.
+              <span id="resultsCountBadge" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">0 Models Evaluated</span>
+            </div>
+
+            <!-- Summary Highlight Cards -->
+            <div id="resultsSummaryRow" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+                <div class="text-[11px] font-bold text-blue-700 uppercase">Standard 0 dB Avg AUC</div>
+                <div id="sum0dbAuc" class="text-2xl font-extrabold text-blue-900 tabular mt-1">—</div>
+                <div id="sum0dbSub" class="text-[11px] text-blue-700 mt-0.5">vs. MFCC + Isolation Forest</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold text-emerald-700 uppercase">Extreme -6 dB Avg AUC</div>
+                <div id="sum6dbAuc" class="text-2xl font-extrabold text-emerald-900 tabular mt-1">—</div>
+                <div id="sum6dbSub" class="text-[11px] text-emerald-700 mt-0.5">vs. MFCC + Isolation Forest</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-[11px] font-bold text-indigo-700 uppercase">Peak Machine ROC-AUC</div>
+                <div id="sumPeakAuc" class="text-2xl font-extrabold text-indigo-900 tabular mt-1">—</div>
+                <div id="sumPeakSub" class="text-[11px] text-indigo-700 mt-0.5">Best evaluated unit</div>
               </div>
             </div>
 
-            <div class="ui-card lg:col-span-7 p-4 overflow-x-auto">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-sm font-bold text-slate-900">Recent Alert Log &amp; MIMII Evaluations</div>
-                <button type="button" data-jump="p4" class="text-[11px] font-semibold text-blue-600 hover:underline">Open Audit Log →</button>
+            <!-- Two Benchmark Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold text-slate-800 uppercase">Autoencoder vs. Baseline (ROC-AUC)</h3>
+                  <div class="flex items-center gap-3 text-[11px] font-semibold">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>Autoencoder</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>Baseline</span>
+                  </div>
+                </div>
+                <canvas id="resultsBarCanvas" style="height:240px;" height="240"></canvas>
               </div>
-              <table class="w-full text-[11px] text-left">
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold text-slate-800 uppercase">Noise Robustness Curve (ROC-AUC vs. SNR)</h3>
+                  <div class="flex items-center gap-3 text-[11px] font-semibold">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Autoencoder</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>Baseline</span>
+                  </div>
+                </div>
+                <canvas id="robustLineCanvas" style="height:240px;" height="240"></canvas>
+              </div>
+            </div>
+
+            <!-- Full Per-Model Table -->
+            <div class="overflow-x-auto">
+              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Per-Model Evaluation Table (0 dB &amp; -6 dB)</h3>
+              <table class="w-full text-xs text-left border-collapse tabular">
                 <thead>
-                  <tr class="text-slate-400 border-b border-slate-100">
-                    <th class="py-1.5">Status</th>
-                    <th class="py-1.5">Clip / Experiment</th>
-                    <th class="py-1.5">Score / Metric</th>
-                    <th class="py-1.5">Action</th>
+                  <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px]">
+                    <th class="py-2.5 px-3">Dataset</th>
+                    <th class="py-2.5 px-3">Machine ID</th>
+                    <th class="py-2.5 px-3">Test Clips</th>
+                    <th class="py-2.5 px-3 text-blue-700">AE ROC-AUC</th>
+                    <th class="py-2.5 px-3">AE pAUC (0.1)</th>
+                    <th class="py-2.5 px-3">Baseline AUC</th>
+                    <th class="py-2.5 px-3 text-emerald-700">AUC Gain</th>
                   </tr>
                 </thead>
-                <tbody id="ovAuditBody"></tbody>
+                <tbody id="resultsMetricsBody" class="divide-y divide-slate-100">
+                  <tr><td colspan="7" class="py-5 px-3 text-slate-400 text-center">Run <code>python -m src.run_all --machine fan_0db</code> to populate metrics.</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- 2x2 Options Grid (Shown individually or as All 4 Views) -->
-        <main id="dashboardGrid" class="hidden grid grid-cols-1 xl:grid-cols-2 gap-5">
-          <!-- OPTION 1 -->
-          <section id="panel-p1" class="ui-card p-4 space-y-3">
-            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Option 1: Minimalist Operator Executive Overview</h2>
-            <div id="p1Banner" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-              <span id="p1Dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span id="p1BannerText">ALL SYSTEMS NORMAL · 4 NODES ONLINE</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <div class="ui-card md:col-span-4 p-3 flex flex-col items-center justify-center">
-                <div class="text-[11px] font-bold text-slate-700 mb-1">Machine Health Index</div>
-                <canvas id="healthGaugeCanvas" height="110"></canvas>
-                <div id="healthPct" class="text-2xl font-extrabold text-slate-900 -mt-7 tabular">98.4%</div>
-              </div>
-              <div class="md:col-span-8 flex flex-col gap-2.5">
-                <div class="grid grid-cols-3 gap-2">
-                  <div class="ui-card p-2.5">
-                    <div class="text-[10px] text-slate-500">Mean Anomaly Score</div>
-                    <div id="p1Score" class="text-base font-extrabold tabular">0.8120</div>
-                  </div>
-                  <div class="ui-card p-2.5">
-                    <div class="text-[10px] text-slate-500">Edge Alerts</div>
-                    <div id="p1Alerts" class="text-base font-extrabold tabular">0 today</div>
-                  </div>
-                  <div class="ui-card p-2.5">
-                    <div class="text-[10px] text-slate-500">Latency</div>
-                    <div id="p1Latency" class="text-base font-extrabold tabular">25 ms</div>
-                  </div>
-                </div>
-                <div class="ui-card p-2.5">
-                  <div class="text-[10px] font-semibold text-slate-600 mb-1">Real-time Acoustic Waveform</div>
-                  <canvas id="waveformCanvas" height="72"></canvas>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- OPTION 2 -->
-          <section id="panel-p2" class="ui-card p-4 space-y-3">
-            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Option 2: Live Spectral Waterfall &amp; Audio Scope</h2>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <div class="md:col-span-5 ui-card p-3 space-y-2.5">
-                <div>
-                  <div class="text-[10px] font-semibold text-slate-500 mb-1">Machine Preset</div>
-                  <select id="presetSelect" class="w-full bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-medium">
-                    <option value="normal">Normal Fan #00</option>
-                    <option value="abnormal">Abnormal Fault #01</option>
-                    <option value="bearing">Bearing Wear Burst</option>
-                    <option value="noise">Factory Noise (-6 dB)</option>
-                  </select>
-                </div>
-                <div>
-                  <div class="text-[10px] font-semibold text-slate-500 mb-1">Sampling Rate</div>
-                  <select id="srSelect" class="w-full bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-medium tabular">
-                    <option value="8000">8,000 Hz (4 kHz max)</option>
-                    <option value="16000" selected>16,000 Hz (8 kHz max)</option>
-                    <option value="22050">22,050 Hz (11 kHz max)</option>
-                  </select>
-                </div>
-                <div>
-                  <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-1">
-                    <span>Pre-emphasis</span>
-                    <span id="preEmphVal" class="tabular text-blue-600">0.00</span>
-                  </div>
-                  <input id="preEmphSlider" type="range" min="0.00" max="0.99" step="0.01" value="0.00" class="w-full accent-blue-600" />
-                </div>
-                <div>
-                  <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-1">
-                    <span>Alert Threshold</span>
-                    <span id="thrSliderVal" class="tabular text-red-500">0.9200</span>
-                  </div>
-                  <input id="thrSlider" type="range" min="0.40" max="1.80" step="0.01" value="0.92" class="w-full accent-red-500" />
-                </div>
-                <div id="reactionBox" class="p-2 rounded bg-slate-50 border border-slate-200 text-[10px] text-slate-600">
-                  Healthy baseline. Steady low-frequency hum stays below threshold.
-                </div>
-                <button id="resetBtn" type="button" class="ctrl-btn w-full">↻ Reset / Eject</button>
-              </div>
-              <div class="md:col-span-7 flex flex-col gap-2.5">
-                <div class="ui-card p-2.5">
-                  <div class="text-[10px] font-bold text-slate-700 mb-1">FFT Spectrum</div>
-                  <canvas id="fftCanvas" height="90"></canvas>
-                </div>
-                <div class="ui-card p-2.5">
-                  <div class="text-[10px] font-bold text-slate-700 mb-1">Reconstruction error (MSE) Histogram</div>
-                  <canvas id="histCanvas" height="95"></canvas>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- OPTION 3 -->
-          <section id="panel-p3" class="ui-card p-4 space-y-3">
-            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Option 3: Edge Hardware &amp; ONNX/LiteRT Model Telemetry</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div class="ui-card p-2.5"><div class="text-[9px] text-slate-500">CPU Load</div><div id="p3Cpu" class="text-sm font-extrabold tabular">14%</div></div>
-              <div class="ui-card p-2.5"><div class="text-[9px] text-slate-500">Core Temp</div><div id="p3Temp" class="text-sm font-extrabold tabular">42°C</div></div>
-              <div class="ui-card p-2.5"><div class="text-[9px] text-slate-500">RAM</div><div id="p3Ram" class="text-sm font-extrabold tabular">280 MB</div></div>
-              <div class="ui-card p-2.5"><div class="text-[9px] text-slate-500">Power Draw</div><div id="p3Power" class="text-sm font-extrabold tabular">0.9 W</div></div>
-            </div>
-            <div class="ui-card p-3">
-              <div class="text-[10px] font-bold text-slate-700 mb-2">Visual Inference Pipeline</div>
-              <div class="flex items-center justify-between gap-1 text-[10px] font-semibold text-center">
-                <div class="flex-1 bg-blue-50 border border-blue-200 rounded p-2 text-blue-800">Audio<br/>Capture</div>
-                <span class="text-slate-400">→</span>
-                <div class="flex-1 bg-indigo-50 border border-indigo-200 rounded p-2 text-indigo-800">Log-Mel<br/>64×5</div>
-                <span class="text-slate-400">→</span>
-                <div class="flex-1 bg-emerald-50 border border-emerald-200 rounded p-2 text-emerald-800">DenseAE<br/>INT8</div>
-                <span class="text-slate-400">→</span>
-                <div class="flex-1 bg-slate-100 border border-slate-300 rounded p-2 text-slate-800">MSE<br/>Score</div>
-              </div>
-            </div>
-            <div class="ui-card p-3 overflow-x-auto">
-              <div class="text-[10px] font-bold text-slate-700 mb-1.5">Model Quantization (118,664 Parameters)</div>
-              <table class="w-full text-[11px] text-left tabular">
-                <thead>
-                  <tr class="text-slate-400 border-b border-slate-100">
-                    <th class="py-1">Precision</th><th class="py-1">Size</th><th class="py-1">Latency</th><th class="py-1">Threshold</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="border-b border-slate-100"><td class="py-1 font-semibold">FP32 ONNX</td><td id="p3Fp32Kb" class="py-1">~468 KB</td><td id="p3Fp32Ms" class="py-1">~31.2 ms</td><td id="p3ThrFp32" class="py-1">0.9200</td></tr>
-                  <tr><td class="py-1 font-semibold text-emerald-700">INT8 ONNX</td><td id="p3Int8Kb" class="py-1 font-bold text-emerald-700">~124 KB</td><td id="p3Int8Ms" class="py-1 font-bold text-emerald-700">~18.4 ms</td><td id="p3ThrInt8" class="py-1 font-bold text-emerald-700">0.9200</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- OPTION 4 -->
-          <section id="panel-p4" class="ui-card p-4 space-y-3">
-            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Option 4: Time-Series Anomaly Timeline &amp; Incident Audit Log</h2>
-            <div class="ui-card p-3">
-              <div class="text-[11px] font-bold text-slate-800 mb-1">Anomaly Timeline</div>
-              <canvas id="auditTimelineCanvas" height="120"></canvas>
-            </div>
-            <div class="ui-card p-3 overflow-x-auto">
-              <div class="text-[11px] font-bold text-slate-800 mb-1.5">Incident Audit Log</div>
-              <table class="w-full text-[10px] text-left">
-                <thead>
-                  <tr class="text-slate-400 border-b border-slate-100">
-                    <th class="py-1">Status</th><th class="py-1">Clip / Node</th><th class="py-1">Score</th><th class="py-1">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="auditTableBody"></tbody>
-              </table>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="exportCsvBtn" type="button" class="ctrl-btn flex-1">Export CSV Report</button>
-              <button id="printPdfBtn" type="button" class="flex-1 py-1.5 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white cursor-pointer">Print / Save PDF Report</button>
-            </div>
-          </section>
-        
-          <!-- MODEL RESULTS & BENCHMARKS PANEL -->
-          <section id="panel-results" class="ui-card p-5 space-y-5 hidden">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <!-- ==================== TAB 3: EDGE METRICS ==================== -->
+        <section id="panel-edge" class="hidden space-y-5">
+          <div class="ui-card p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Model Results &amp; Benchmarks (MIMII Evaluation)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Live metrics loaded from <code>results/metrics_*.json</code>, <code>results/robustness_*.json</code>, and <code>results/edge_*.json</code>.</p>
+                <h2 class="text-base font-extrabold text-slate-900">Edge Optimization &amp; ONNX INT8 Telemetry</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Single-thread CPU simulation (<code>intra_op_num_threads=1</code>) and exportable audit reports.</p>
               </div>
-              <span id="resultsCountBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">0 Models Evaluated</span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
-                <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Autoencoder vs. Baseline (ROC-AUC)</h3>
-                <canvas id="resultsBarCanvas" class="w-full" style="height:220px;"></canvas>
-              </div>
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
-                <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Noise Robustness Curve (ROC-AUC vs. SNR)</h3>
-                <canvas id="robustLineCanvas" class="w-full" style="height:220px;"></canvas>
+              <div class="flex items-center gap-2">
+                <button id="exportCsvBtn" type="button" class="ctrl-btn">⬇ Export CSV Report</button>
+                <button id="printPdfBtn" type="button" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white cursor-pointer shadow-sm">🖨 Print / Save PDF</button>
               </div>
             </div>
 
+            <!-- 4 Edge KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 tabular">
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold text-emerald-700 uppercase">ONNX INT8 Size</div>
+                <div id="edgeKpiInt8" class="text-2xl font-extrabold text-emerald-900 mt-1">113.9 KB</div>
+                <div id="edgeKpiReduction" class="text-[11px] text-emerald-700 mt-0.5">71.5% smaller than FP32</div>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                <div class="text-[11px] font-bold text-blue-700 uppercase">INT8 Latency (1 Thread)</div>
+                <div id="edgeKpiLat" class="text-2xl font-extrabold text-blue-900 mt-1">2.11 ms</div>
+                <div class="text-[11px] text-blue-700 mt-0.5">Per 10-second audio clip</div>
+              </div>
+              <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-[11px] font-bold text-indigo-700 uppercase">Model Parameters</div>
+                <div id="edgeKpiParams" class="text-2xl font-extrabold text-indigo-900 mt-1">100,808</div>
+                <div class="text-[11px] text-indigo-700 mt-0.5">BatchNorm Dense Autoencoder</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold text-slate-600 uppercase">INT8 Score Drift</div>
+                <div id="edgeKpiDrift" class="text-2xl font-extrabold text-slate-900 mt-1">0.00014</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Mean abs diff vs. FP32</div>
+              </div>
+            </div>
+
+            <!-- Visual 4-Step Pipeline -->
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+              <div class="text-xs font-bold text-slate-700 uppercase mb-3">Offline Edge Inference Pipeline</div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center text-xs font-semibold">
+                <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-900">
+                  <div class="text-[10px] font-bold text-blue-600 uppercase">Step 1</div>
+                  <div class="mt-0.5">16 kHz Audio Input</div>
+                  <div class="text-[10px] font-normal text-blue-700 mt-0.5">Mono ch-0 · 10s window</div>
+                </div>
+                <div class="p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900">
+                  <div class="text-[10px] font-bold text-indigo-600 uppercase">Step 2</div>
+                  <div class="mt-0.5">Log-Mel (64×5)</div>
+                  <div class="text-[10px] font-normal text-indigo-700 mt-0.5">320-dim Z-score vectors</div>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+                  <div class="text-[10px] font-bold text-emerald-600 uppercase">Step 3</div>
+                  <div class="mt-0.5">DenseAE INT8 ONNX</div>
+                  <div class="text-[10px] font-normal text-emerald-700 mt-0.5">113.9 KB · 100,808 params</div>
+                </div>
+                <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                  <div class="text-[10px] font-bold text-amber-600 uppercase">Step 4</div>
+                  <div class="mt-0.5">MSE Score &amp; Heatmap</div>
+                  <div class="text-[10px] font-normal text-amber-700 mt-0.5">0.7×Mean + 0.3×Top8Mel</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Edge Export Table -->
             <div class="overflow-x-auto">
-              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Per-Model Evaluation Table</h3>
-              <table class="w-full text-xs text-left border-collapse">
+              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Measured ONNX Export &amp; Quantization Benchmarks</h3>
+              <table class="w-full text-xs text-left border-collapse tabular">
                 <thead>
-                  <tr class="border-b border-slate-200 text-slate-500 uppercase">
-                    <th class="py-2 px-3">Machine</th>
-                    <th class="py-2 px-3">Train ID</th>
-                    <th class="py-2 px-3">Test ID</th>
-                    <th class="py-2 px-3">Clips</th>
-                    <th class="py-2 px-3 text-blue-700">AE ROC-AUC</th>
-                    <th class="py-2 px-3">AE pAUC (0.1)</th>
-                    <th class="py-2 px-3">Baseline AUC</th>
-                    <th class="py-2 px-3 text-emerald-700">Gain</th>
-                  </tr>
-                </thead>
-                <tbody id="resultsMetricsBody" class="divide-y divide-slate-100">
-                  <tr><td colspan="8" class="py-4 px-3 text-slate-400 text-center">Run <code>python -m src.run_all --machine fan</code> to populate live evaluation metrics.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="overflow-x-auto">
-              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Edge Export &amp; INT8 Quantization Telemetry</h3>
-              <table class="w-full text-xs text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-slate-200 text-slate-500 uppercase">
-                    <th class="py-2 px-3">Model Tag</th>
-                    <th class="py-2 px-3">Params</th>
-                    <th class="py-2 px-3">ONNX FP32</th>
-                    <th class="py-2 px-3 text-emerald-700">ONNX INT8</th>
-                    <th class="py-2 px-3">Latency FP32 (1T)</th>
-                    <th class="py-2 px-3 text-blue-700">Latency INT8 (1T)</th>
-                    <th class="py-2 px-3">Feature Ext (10s)</th>
+                  <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px]">
+                    <th class="py-2.5 px-3">Model Tag</th>
+                    <th class="py-2.5 px-3">Parameters</th>
+                    <th class="py-2.5 px-3">ONNX FP32</th>
+                    <th class="py-2.5 px-3 text-emerald-700">ONNX INT8</th>
+                    <th class="py-2.5 px-3">Latency FP32 (1T)</th>
+                    <th class="py-2.5 px-3 text-blue-700">Latency INT8 (1T)</th>
+                    <th class="py-2.5 px-3">Feature Ext (10s)</th>
+                    <th class="py-2.5 px-3">Score Drift</th>
                   </tr>
                 </thead>
                 <tbody id="resultsEdgeBody" class="divide-y divide-slate-100">
-                  <tr><td colspan="7" class="py-4 px-3 text-slate-400 text-center">Run <code>python -m src.export --machine fan --id id_00</code> to populate edge telemetry.</td></tr>
+                  <tr><td colspan="8" class="py-5 px-3 text-slate-400 text-center">Run <code>python -m src.export --machine fan_0db --id id_00</code> to populate edge telemetry.</td></tr>
                 </tbody>
               </table>
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
+
       </div>
     </div>
   </div>
-
-  <!-- Dedicated Printable Report Container -->
-  <div id="printReportSection"></div>
 
   <script>
     (function () {
       "use strict";
 
-      const MODELS = {
-        ae_fan_id_00:           { score: 0.8120, thr: 0.9200, ms: 27, hz: 1040, health: 96.2, faultAmp: 0.14, seed: 21 },
-        ae_fan_id_02:           { score: 0.7610, thr: 0.8550, ms: 26, hz: 980,  health: 97.5, faultAmp: 0.10, seed: 31 },
-        ae_fan_id_04:           { score: 1.1840, thr: 0.9100, ms: 28, hz: 1910, health: 74.0, faultAmp: 0.75, seed: 41 },
-        ae_fan_id_06:           { score: 0.8050, thr: 0.8950, ms: 25, hz: 1210, health: 95.8, faultAmp: 0.12, seed: 51 },
-        ae_synthetic_fan_id_00: { score: 0.8606, thr: 0.8804, ms: 25, hz: 1287, health: 98.4, faultAmp: 0.06, seed: 11 }
-      };
-
-      const INCIDENTS = [
-        { status: "Normal",  clip: "fan id_00 #02",  score: "0.8120", state: "Resolved" },
-        { status: "Warning", clip: "fan id_04 #09",  score: "1.0420", state: "Acknowledge" },
-        { status: "Fault",   clip: "fan id_04 #14",  score: "1.4120", state: "Mark Resolved" },
-        { status: "Normal",  clip: "fan id_02 #01",  score: "0.7610", state: "Resolved" }
-      ];
+      const API_BASE =
+        (window.location.protocol === "http:" || window.location.protocol === "https:") &&
+        window.location.port === "8000"
+          ? ""
+          : "http://127.0.0.1:8000";
 
       const state = {
-        modelKey: "ae_fan_id_00",
-        preset: "normal",
-        preEmph: 0.00,
-        sr: 16000,
+        view: "detect",
+        modelKey: "ae_fan_0db_id_06",
         thrOverride: null,
         custom: null,
-        edgeByTag: {},
         metricsList: [],
         robustnessByTag: {},
-        edgeMetrics: null,
-        view: "overview"
+        edgeByTag: {},
+        scans: []
       };
 
       function seeded(i, seed) {
@@ -721,18 +547,27 @@
         return { ctx, w, h };
       }
 
+      function getBestEdgeRecord() {
+        const keys = Object.keys(state.edgeByTag || {});
+        if (!keys.length) return null;
+        // Prefer record with valid parameter count > 0
+        for (const k of keys) {
+          if ((state.edgeByTag[k].parameters || 0) > 0) return state.edgeByTag[k];
+        }
+        return state.edgeByTag[keys[0]];
+      }
+
       function activeData() {
-        const base = state.custom || MODELS[state.modelKey] || MODELS.ae_fan_id_00;
-        if (state.custom && state.custom.fromApi) {
+        if (state.custom) {
           const thr = state.thrOverride !== null ? state.thrOverride : state.custom.thr;
           const ratio = state.custom.score / Math.max(0.0001, thr);
           const health = Math.max(
-            18,
+            15,
             Math.min(
               99.4,
               ratio <= 1.0
                 ? 99.2 - ratio * 11.5
-                : 82.0 - Math.min(62, (ratio - 1.0) * 68)
+                : 82.0 - Math.min(65, (ratio - 1.0) * 68)
             )
           );
           return {
@@ -741,54 +576,28 @@
             ms: state.custom.ms,
             hz: state.custom.hz,
             health: Number(health.toFixed(1)),
-            faultAmp: ratio > 1.0 ? Math.min(0.95, 0.35 + (ratio - 1.0) * 0.65) : 0.08,
-            noiseFloor: 0.22,
-            seed: state.custom.seed,
-            reaction: state.custom.diagnosis || "Real MIMII inference complete.",
+            diagnosis: state.custom.diagnosis,
             mel: state.custom.mel,
             emap: state.custom.emap,
-            frame_scores: state.custom.frame_scores
+            frame_scores: state.custom.frame_scores,
+            seed: state.custom.seed || 19
           };
         }
-
-        const srScale = state.sr === 8000 ? 0.94 : (state.sr === 22050 ? 1.12 : 1.0);
-        const preShift = state.preEmph * 0.25;
-        const thr = state.thrOverride !== null ? state.thrOverride : base.thr;
-        let score = base.score * srScale + preShift;
-        let hz = base.hz;
-        let faultAmp = base.faultAmp;
-        let noiseFloor = 0.22;
-        let ms = Math.round(base.ms * (state.sr / 16000));
-        let reaction = "Healthy baseline. Steady low-frequency hum stays below threshold.";
-
-        if (state.preset === "abnormal") {
-          score = Math.max(score, base.thr * 1.48) * srScale + preShift;
-          hz = 1700; faultAmp = 0.85;
-          reaction = "Continuous fault detected. Wideband energy spike across mid-to-high Mel bands.";
-        } else if (state.preset === "bearing") {
-          score = Math.max(score, base.thr * 1.28) * srScale + preShift;
-          hz = 2150; faultAmp = 0.65;
-          reaction = "Intermittent bearing wear bursts. Periodic vertical streaks in upper Mel bands.";
-        } else if (state.preset === "noise") {
-          score = (base.score + 0.14) * srScale + preShift;
-          hz = 1380; faultAmp = 0.28; noiseFloor = 0.48;
-          reaction = "Elevated -6 dB factory noise floor lifts MSE uniformly.";
-        }
-
+        const thr = state.thrOverride !== null ? state.thrOverride : 0.6527;
+        const score = 0.5410;
         const ratio = score / Math.max(0.0001, thr);
-        const health = Number(
-          Math.max(
-            18,
-            Math.min(
-              99.4,
-              ratio <= 1.0
-                ? 99.2 - ratio * 11.5
-                : 82.0 - Math.min(62, (ratio - 1.0) * 68)
-            )
-          ).toFixed(1)
-        );
-
-        return { score, thr, ms, hz, health, faultAmp, noiseFloor, seed: base.seed, reaction };
+        return {
+          score,
+          thr,
+          ms: 25,
+          hz: 1040,
+          health: Number(Math.max(15, Math.min(99.4, 99.2 - ratio * 11.5)).toFixed(1)),
+          diagnosis: "Pick a dataset clip or upload a .wav file above to run live acoustic reconstruction scoring.",
+          mel: null,
+          emap: null,
+          frame_scores: null,
+          seed: 21
+        };
       }
 
       function drawRing(id, pct, color) {
@@ -804,64 +613,19 @@
         ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
       }
 
-      function drawSpark(id, seed, color) {
-        const p = prep(document.getElementById(id), 36);
-        if (!p) return;
-        const { ctx, w, h } = p;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = color; ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        for (let i = 0; i < 16; i++) {
-          const x = (i / 15) * w;
-          const y = h - 6 - seeded(i, seed) * (h - 12);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-
-      function drawHealthGauge(d) {
-        const p = prep(document.getElementById("healthGaugeCanvas"), 110);
-        if (!p) return;
-        const { ctx, w, h } = p;
-        const cx = w / 2, cy = h - 16, r = Math.min(w * 0.38, 56);
-        ctx.clearRect(0, 0, w, h);
-        ctx.lineCap = "round"; ctx.lineWidth = 11;
-        ctx.strokeStyle = "#E2E8F0";
-        ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 0, false); ctx.stroke();
-        const pct = Math.max(0, Math.min(1, d.health / 100));
-        ctx.strokeStyle = d.health >= 85 ? "#16A34A" : (d.health >= 70 ? "#D97706" : "#DC2626");
-        ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, Math.PI + pct * Math.PI, false); ctx.stroke();
-      }
-
-      function drawWaveform(id, d, h, color) {
-        const p = prep(document.getElementById(id), h);
-        if (!p) return;
-        const { ctx, w } = p;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = color; ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        for (let i = 0; i < w; i++) {
-          const env = Math.sin((i / w) * Math.PI);
-          const amp = (seeded(i, d.seed) - 0.5) * (0.45 + d.faultAmp * 0.55) * env;
-          const y = h / 2 + amp * (h - 10);
-          if (i === 0) ctx.moveTo(i, y); else ctx.lineTo(i, y);
-        }
-        ctx.stroke();
-      }
-
       function drawDiagMel(d) {
-        const p = prep(document.getElementById("diagMelCanvas"), 190);
+        const p = prep(document.getElementById("diagMelCanvas"), 210);
         if (!p) return;
         const { ctx, w, h } = p;
-        const padL = 36, padB = 22, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
+        const padL = 38, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+
         if (d.mel && d.mel.length && d.mel[0].length) {
           const rows = d.mel.length, cols = d.mel[0].length;
           let minV = Infinity, maxV = -Infinity;
           for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-            const val = d.mel[r][c];
-            if (val < minV) minV = val;
-            if (val > maxV) maxV = val;
+            if (d.mel[r][c] < minV) minV = d.mel[r][c];
+            if (d.mel[r][c] > maxV) maxV = d.mel[r][c];
           }
           const span = Math.max(1e-6, maxV - minV);
           const cw = pw / cols, ch = ph / rows;
@@ -876,37 +640,29 @@
           const cols = 72, rows = 32, cw = pw / cols, ch = ph / rows;
           for (let c = 0; c < cols; c++) {
             for (let b = 0; b < rows; b++) {
-              let v = Math.exp(-Math.pow((b - 3) / 3, 2)) * 0.9 + seeded(c * 29 + b, d.seed) * d.noiseFloor * 0.6;
-              if (b > 14 && b < 22 && d.faultAmp > 0.25) v += d.faultAmp * 0.65;
-              v = Math.min(1, v);
+              const v = Math.min(1, Math.exp(-Math.pow((b - 4) / 3.5, 2)) * 0.85 + seeded(c * 29 + b, d.seed) * 0.16);
               ctx.fillStyle = `rgb(${Math.round(45 + v * 195)},${Math.round(35 + v * 185)},${Math.round(110 - v * 65)})`;
               ctx.fillRect(padL + c * cw, padT + ph - (b + 1) * ch, Math.ceil(cw + 0.5), Math.ceil(ch + 0.5));
             }
           }
         }
         ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
-        ctx.fillStyle = "#475569"; ctx.font = "9px Inter, sans-serif";
+        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${Math.round(state.sr / 2000)}k`, padL - 4, padT + 8);
-        ctx.fillText(`${Math.round(state.sr / 4000)}k`, padL - 4, padT + ph / 2 + 3);
+        ctx.fillText("8 kHz", padL - 4, padT + 9);
+        ctx.fillText("4 kHz", padL - 4, padT + ph / 2 + 3);
         ctx.fillText("0 Hz", padL - 4, padT + ph);
         ctx.textAlign = "center";
-        ctx.fillText("Time (s)", padL + pw / 2, h - 5);
-        ctx.save();
-        ctx.translate(10, padT + ph / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.font = "bold 9px Inter, sans-serif";
-        ctx.fillStyle = "#334155";
-        ctx.fillText("Frequency (Hz)", 0, 0);
-        ctx.restore();
+        ctx.fillText("Time (10 s)", padL + pw / 2, h - 6);
       }
 
       function drawDiagErrMap(d) {
-        const p = prep(document.getElementById("diagErrCanvas"), 190);
+        const p = prep(document.getElementById("diagErrCanvas"), 210);
         if (!p) return;
         const { ctx, w, h } = p;
-        const padL = 36, padB = 22, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
+        const padL = 38, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+
         if (d.emap && d.emap.length && d.emap[0].length) {
           const rows = d.emap.length, cols = d.emap[0].length;
           let maxE = 1e-6;
@@ -925,438 +681,335 @@
           const cols = 72, rows = 32, cw = pw / cols, ch = ph / rows;
           for (let c = 0; c < cols; c++) {
             for (let b = 0; b < rows; b++) {
-              let e = seeded(c * 41 + b * 11, d.seed + 5) * (0.3 + d.noiseFloor * 0.4);
-              if (d.faultAmp > 0.25 && b > 14 && b < 22) e += d.faultAmp * 0.7;
-              const v = Math.min(1, e);
+              const v = Math.min(1, seeded(c * 41 + b * 11, d.seed + 5) * 0.35);
               ctx.fillStyle = `rgb(${Math.round(v * 255)},${Math.round(v * v * 210)},${Math.round(35 + (1 - v) * 80)})`;
               ctx.fillRect(padL + c * cw, padT + ph - (b + 1) * ch, Math.ceil(cw + 0.5), Math.ceil(ch + 0.5));
             }
           }
         }
         ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
-        ctx.fillStyle = "#475569"; ctx.font = "9px Inter, sans-serif";
+        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText("64", padL - 4, padT + 8);
+        ctx.fillText("64", padL - 4, padT + 9);
         ctx.fillText("32", padL - 4, padT + ph / 2 + 3);
         ctx.fillText("0", padL - 4, padT + ph);
         ctx.textAlign = "center";
-        ctx.fillText(`Time (s) · Peak ~${d.hz} Hz`, padL + pw / 2, h - 5);
-        ctx.save();
-        ctx.translate(10, padT + ph / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.font = "bold 9px Inter, sans-serif";
-        ctx.fillStyle = "#334155";
-        ctx.fillText("Mel Band (0–64)", 0, 0);
-        ctx.restore();
+        ctx.fillText(`Mel Band · Peak ~${d.hz} Hz`, padL + pw / 2, h - 6);
       }
 
       function drawDiagScore(d) {
-        const p = prep(document.getElementById("diagScoreCanvas"), 190);
+        const p = prep(document.getElementById("diagScoreCanvas"), 210);
         if (!p) return;
         const { ctx, w, h } = p;
-        const padL = 38, padB = 22, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
+        const padL = 40, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
-        const series = (d.frame_scores && d.frame_scores.length > 1) ? d.frame_scores : null;
-        const maxV = series
-          ? Math.max(d.thr * 1.25, ...series) * 1.08
-          : Math.max(1.2, d.score * 1.35, d.thr * 1.35);
-        const minV = series
-          ? Math.max(0, Math.min(...series) * 0.85)
-          : Math.max(0, Math.min(0.6, d.score * 0.65));
+
+        const series = d.frame_scores && d.frame_scores.length > 1 ? d.frame_scores : null;
+        const maxV = series ? Math.max(d.thr * 1.25, ...series) * 1.08 : Math.max(1.0, d.thr * 1.35);
+        const minV = series ? Math.max(0, Math.min(...series) * 0.85) : 0;
         const toY = (v) => padT + ph * (1 - Math.max(0, Math.min(1, (v - minV) / Math.max(1e-6, maxV - minV))));
+
         ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
+
         const thrY = toY(d.thr);
-        ctx.strokeStyle = "#EF4444"; ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(padL, thrY); ctx.lineTo(padL + pw, thrY); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = "#DC2626"; ctx.font = "bold 9px Inter, sans-serif"; ctx.textAlign = "right";
-        ctx.fillText(`Thr ${d.thr.toFixed(2)}`, padL + pw - 4, Math.max(padT + 10, thrY - 3));
-        ctx.strokeStyle = "#2563EB"; ctx.lineWidth = 1.6;
+        ctx.fillStyle = "#DC2626"; ctx.font = "bold 9.5px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(`Thr ${d.thr.toFixed(2)}`, padL + pw - 4, Math.max(padT + 11, thrY - 4));
+
+        ctx.strokeStyle = d.score > d.thr ? "#DC2626" : "#2563EB";
+        ctx.lineWidth = 1.7;
         ctx.beginPath();
         const n = series ? series.length : 80;
         for (let i = 0; i < n; i++) {
           const x = padL + (i / (n - 1)) * pw;
-          const val = series ? series[i] : (d.score + (seeded(i, d.seed) - 0.5) * 0.28);
+          const val = series ? series[i] : d.score + (seeded(i, d.seed) - 0.5) * 0.16;
           const y = toY(val);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
         ctx.stroke();
-        ctx.fillStyle = "#475569"; ctx.font = "9px Inter, sans-serif"; ctx.textAlign = "right";
-        ctx.fillText(maxV.toFixed(2), padL - 4, padT + 8);
+
+        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(maxV.toFixed(2), padL - 4, padT + 9);
         ctx.fillText(((maxV + minV) / 2).toFixed(2), padL - 4, padT + ph / 2 + 3);
         ctx.fillText(minV.toFixed(2), padL - 4, padT + ph);
         ctx.textAlign = "center";
-        ctx.fillText("Frame Index (Time)", padL + pw / 2, h - 5);
-        ctx.save();
-        ctx.translate(10, padT + ph / 2);
-        ctx.rotate(-Math.PI / 2);
-        ctx.font = "bold 9px Inter, sans-serif";
-        ctx.fillStyle = "#334155";
-        ctx.fillText("MSE Score", 0, 0);
-        ctx.restore();
+        ctx.fillText("Frame Index (Time)", padL + pw / 2, h - 6);
       }
 
-      function drawFFT(d) {
-        const p = prep(document.getElementById("fftCanvas"), 90);
-        if (!p) return;
-        const { ctx, w, h } = p;
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = "#2563EB"; ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        for (let i = 0; i < w; i++) {
-          const pk1 = Math.exp(-Math.pow((i - w * 0.24) / 7, 2)) * 0.65;
-          const pk2 = Math.exp(-Math.pow((i - w * 0.58) / 8, 2)) * (0.25 + d.faultAmp * 0.6);
-          const y = h - 8 - (pk1 + pk2 + seeded(i, d.seed) * 0.08) * (h - 18);
-          if (i === 0) ctx.moveTo(i, y); else ctx.lineTo(i, y);
-        }
-        ctx.stroke();
-      }
-
-      function drawHist(d) {
-        const p = prep(document.getElementById("histCanvas"), 95);
-        if (!p) return;
-        const { ctx, w, h } = p;
-        const bars = 18, bw = (w - 16) / bars;
-        ctx.clearRect(0, 0, w, h);
-        const thrX = 8 + Math.max(0.1, Math.min(0.95, (d.thr - 0.40) / 1.40)) * (w - 16);
-        for (let i = 0; i < bars; i++) {
-          const bx = 8 + i * bw;
-          const bh = Math.exp(-Math.pow((i - 7.5) / 3.4, 2)) * (h - 18);
-          ctx.fillStyle = bx >= thrX ? "#DC2626" : "#3B82F6";
-          ctx.fillRect(bx, h - 10 - bh, Math.max(2, bw - 2), bh);
-        }
-        ctx.strokeStyle = "#DC2626"; ctx.setLineDash([3, 2]);
-        ctx.beginPath(); ctx.moveTo(thrX, 4); ctx.lineTo(thrX, h - 8); ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      function drawAuditTimeline(d) {
-        const p = prep(document.getElementById("auditTimelineCanvas"), 120);
-        if (!p) return;
-        const { ctx, w, h } = p;
-        const padL = 36, padR = 12, padT = 10, padB = 18;
-        const pw = w - padL - padR, ph = h - padT - padB;
-        ctx.clearRect(0, 0, w, h);
-
-        // Background Safe / Warning / Fault bands
-        ctx.fillStyle = "rgba(22, 163, 74, 0.12)";
-        ctx.fillRect(padL, padT + ph * 0.55, pw, ph * 0.45);
-        ctx.fillStyle = "rgba(217, 119, 6, 0.12)";
-        ctx.fillRect(padL, padT + ph * 0.25, pw, ph * 0.30);
-        ctx.fillStyle = "rgba(220, 38, 38, 0.12)";
-        ctx.fillRect(padL, padT, pw, ph * 0.25);
-
-        // Use real frame_scores from uploaded .wav / FastAPI backend when available
-        const series = (d.frame_scores && d.frame_scores.length > 1)
-          ? d.frame_scores
-          : Array.from({ length: 48 }, (_, i) => {
-              const base = d.score * (0.76 + seeded(i, d.seed) * 0.32);
-              const spike = (d.faultAmp > 0.25 && (i === 18 || i === 32 || i === 33))
-                ? d.faultAmp * 0.58
-                : 0;
-              return base + spike;
-            });
-
-        const maxVal = Math.max(1.6, d.thr * 1.45, ...series) * 1.05;
-        const minVal = 0;
-        const toY = (v) => padT + ph * (1 - Math.max(0, Math.min(1, (v - minVal) / Math.max(1e-6, maxVal - minVal))));
-
-        // Dashed red Alert Threshold line + live label
-        const thrY = toY(d.thr);
-        ctx.strokeStyle = "#EF4444";
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.moveTo(padL, thrY);
-        ctx.lineTo(padL + pw, thrY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = "#DC2626";
-        ctx.font = "bold 9px Inter, sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(`Thr ${d.thr.toFixed(2)}`, padL + pw - 2, Math.max(padT + 9, thrY - 3));
-
-        // Plot anomaly score curve
-        ctx.strokeStyle = d.score > d.thr ? "#DC2626" : "#2563EB";
-        ctx.lineWidth = 1.9;
-        ctx.beginPath();
-        series.forEach((val, i) => {
-          const x = padL + (i / (series.length - 1)) * pw;
-          const y = toY(val);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-
-        // Highlight points above threshold
-        series.forEach((val, i) => {
-          if (val > d.thr) {
-            const x = padL + (i / (series.length - 1)) * pw;
-            const y = toY(val);
-            ctx.fillStyle = "#DC2626";
-            ctx.beginPath();
-            ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-
-        // Y-axis ticks & X-axis label
-        ctx.fillStyle = "#64748B";
-        ctx.font = "9px Inter, sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(maxVal.toFixed(2), padL - 4, padT + 8);
-        ctx.fillText((maxVal / 2).toFixed(2), padL - 4, padT + ph / 2 + 3);
-        ctx.fillText("0.00", padL - 4, padT + ph);
-        ctx.textAlign = "center";
-        ctx.fillText(d.frame_scores ? "Live Frame Scores (Time)" : "Frame Index (Time)", padL + pw / 2, h - 4);
-      }
-
-      function renderAuditTables() {
-        const html = INCIDENTS.map((r, i) => {
-          const cls = r.status === "Fault"
-            ? "bg-red-50 text-red-700 border-red-200"
-            : r.status === "Warning"
-              ? "bg-amber-50 text-amber-700 border-amber-200"
-              : "bg-emerald-50 text-emerald-700 border-emerald-200";
-          return `
-            <tr class="border-b border-slate-100">
-              <td class="py-1.5"><span class="status-pill border ${cls}">${r.status}</span></td>
-              <td class="py-1.5 font-medium text-slate-700">${r.clip}</td>
-              <td class="py-1.5 tabular font-semibold">${r.score}</td>
-              <td class="py-1.5"><button type="button" data-idx="${i}" class="audit-act text-blue-600 hover:underline font-semibold">${r.state}</button></td>
-            </tr>`;
-        }).join("");
-
-        const ovB = document.getElementById("ovAuditBody");
-        const p4B = document.getElementById("auditTableBody");
-        if (ovB) ovB.innerHTML = html;
-        if (p4B) p4B.innerHTML = html;
-
-        document.querySelectorAll(".audit-act").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = parseInt(btn.dataset.idx, 10);
-            INCIDENTS[idx].state = INCIDENTS[idx].state === "Resolved" ? "Reopen" : "Resolved";
-            renderAuditTables();
-          });
-        });
-      }
-
-      function renderAll() {
+      function renderDetect() {
         const d = activeData();
         const isAnom = d.score > d.thr;
         const ratio = d.score / Math.max(0.0001, d.thr);
 
-        // Header & Overview KPIs
-        const ovM = document.getElementById("ovMachine");
-        const activeLabel = (state.custom && state.custom.filename)
-          ? `${state.custom.filename} (${state.custom.fromApi ? "LIVE MIMII" : "DEMO"})`
+        const activeLabel = state.custom && state.custom.filename
+          ? `${state.modelKey} · ${state.custom.filename}`
           : state.modelKey;
-        if (ovM) ovM.textContent = activeLabel;
-        const edgeBadge = document.getElementById("edgeDeviceBadge");
-        if (edgeBadge) {
-          edgeBadge.textContent = (state.custom && state.custom.filename)
-            ? `Edge Device: ${state.custom.filename}`
-            : `Edge Device: ${state.modelKey}`;
-        }
+        document.getElementById("ovMachine").textContent = activeLabel;
+        document.getElementById("edgeDeviceBadge").textContent = `Model: ${state.modelKey}`;
+
         document.getElementById("hdrMs").textContent = `${d.ms} ms`;
         document.getElementById("hdrHealth").textContent = `${d.health.toFixed(1)}%`;
+        document.getElementById("hdrHealth").className = isAnom ? "text-red-600" : "text-emerald-600";
+
+        // Verdict Banner
+        const banner = document.getElementById("verdictBanner");
+        const dot = document.getElementById("verdictDot");
+        const title = document.getElementById("verdictTitle");
+        const sub = document.getElementById("verdictSub");
+        const badge = document.getElementById("verdictBadge");
+
+        if (isAnom) {
+          banner.className = "flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-900";
+          dot.className = "w-3 h-3 rounded-full bg-red-500 shrink-0";
+          title.textContent = "ANOMALY DETECTED — INSPECT MACHINE";
+          badge.className = "px-3 py-1 rounded-full bg-white/90 border border-red-300 text-red-700";
+        } else {
+          banner.className = "flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900";
+          dot.className = "w-3 h-3 rounded-full bg-emerald-500 shrink-0";
+          title.textContent = "NORMAL OPERATING CONDITION";
+          badge.className = "px-3 py-1 rounded-full bg-white/90 border border-emerald-300 text-emerald-800";
+        }
+        sub.textContent = d.diagnosis;
+        badge.textContent = `${ratio.toFixed(2)}× Threshold`;
+
+        // KPIs
         document.getElementById("ovHealth").textContent = `${d.health.toFixed(1)}%`;
-        document.getElementById("ovHealth").className = `text-2xl font-extrabold tabular mt-0.5 ${isAnom ? "text-red-600" : "text-emerald-600"}`;
-        document.getElementById("ovHealthSub").textContent = isAnom ? "Anomaly Detected" : "Optimal Operating Condition";
-        document.getElementById("ovLatency").textContent = `${d.ms} ms`;
+        document.getElementById("ovHealth").className = `text-2xl font-extrabold tabular mt-1 ${isAnom ? "text-red-600" : "text-emerald-600"}`;
+        document.getElementById("ovHealthSub").textContent = isAnom ? "Above alert limit" : "Within baseline";
         document.getElementById("ovScore").textContent = d.score.toFixed(4);
         document.getElementById("ovThr").textContent = `/ ${d.thr.toFixed(4)} Thr`;
-        document.getElementById("ovRatio").textContent = `${ratio.toFixed(2)}× threshold`;
         document.getElementById("ovHz").textContent = `~${d.hz} Hz`;
-        document.getElementById("ovPreEmph").textContent = state.preEmph.toFixed(2);
-        document.getElementById("ovSr").textContent = `${state.sr.toLocaleString()} Hz`;
-        document.getElementById("ovDiagText").textContent = d.reaction;
+        document.getElementById("ovLatency").textContent = `${d.ms} ms`;
 
         const bar = document.getElementById("ovScoreBar");
         bar.style.width = `${Math.min((d.score / (d.thr * 2)) * 100, 100)}%`;
         bar.className = `h-full rounded-full transition-all duration-200 ${isAnom ? "bg-red-500" : "bg-blue-600"}`;
 
-        // Dynamic Real-Time Fault Diagnosis driven continuously by score/threshold, faultAmp & noiseFloor
-        const excess = Math.max(0, ratio - 0.65);
-        const rawFault = isAnom
-          ? Math.min(78, 22 + excess * 42 + d.faultAmp * 28)
-          : Math.min(28, 1.8 + excess * 18 + d.faultAmp * 14);
-        const rawNoise = Math.min(48, 1.5 + d.noiseFloor * 42 + (state.preset === "noise" ? 18 : 0));
-        const faultP = Number(rawFault.toFixed(1));
-        const noiseP = Number(Math.min(100 - faultP, rawNoise).toFixed(1));
-        const normP = Number(Math.max(0, 100 - faultP - noiseP).toFixed(1));
-
-        document.getElementById("diagNormalPct").textContent = `${normP.toFixed(1)}%`;
-        document.getElementById("diagNormalBar").style.width = `${normP}%`;
-        document.getElementById("diagFaultPct").textContent = `${faultP.toFixed(1)}%`;
-        document.getElementById("diagFaultBar").style.width = `${faultP}%`;
-        document.getElementById("diagNoisePct").textContent = `${noiseP.toFixed(1)}%`;
-        document.getElementById("diagNoiseBar").style.width = `${noiseP}%`;
-
-        // Option 1–2 sync
-        const b = document.getElementById("p1Banner");
-        b.className = isAnom
-          ? "flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-[11px] font-bold"
-          : "flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold";
-        document.getElementById("p1Dot").className = isAnom ? "w-2 h-2 rounded-full bg-red-500" : "w-2 h-2 rounded-full bg-emerald-500";
-        document.getElementById("p1BannerText").textContent = isAnom ? `ANOMALY DETECTED · ${state.modelKey}` : "ALL SYSTEMS NORMAL · 4 NODES ONLINE";
-        document.getElementById("healthPct").textContent = `${d.health.toFixed(1)}%`;
-        document.getElementById("p1Score").textContent = d.score.toFixed(4);
-        const activeAlertCount = INCIDENTS.filter((r) => (r.status === "Fault" || r.status === "Warning") && r.state !== "Resolved").length;
-        document.getElementById("p1Alerts").textContent = activeAlertCount > 0 ? `${activeAlertCount} active` : (isAnom ? "1 active" : "0 today");
-        document.getElementById("p1Latency").textContent = `${d.ms} ms`;
-
-        // Option 3: Edge Hardware & ONNX/LiteRT Model Telemetry (live /api/results when available)
-        const srLoad = state.sr === 22050 ? 1.18 : (state.sr === 8000 ? 0.85 : 1.0);
-        const cpuPct = Math.round(Math.min(92, (12 + (d.ms / 50) * 14 + (isAnom ? 8 : 0)) * srLoad));
-        const coreTemp = Math.round(38 + cpuPct * 0.28 + (isAnom ? 4 : 0));
-        const ramMb = Math.round(256 + (state.sr / 16000) * 28 + (state.custom ? 18 : 0));
-        const powerW = (0.7 + cpuPct * 0.015).toFixed(1);
-        const em = state.edgeMetrics;
-        const fp32Ms = em && em.model_latency_ms_per_10s_clip_fp32_1thread != null
-          ? Number(em.model_latency_ms_per_10s_clip_fp32_1thread).toFixed(2)
-          : (d.ms * 1.24).toFixed(1);
-        const int8Ms = em && em.model_latency_ms_per_10s_clip_int8_1thread != null
-          ? Number(em.model_latency_ms_per_10s_clip_int8_1thread).toFixed(2)
-          : (d.ms * 0.74).toFixed(1);
-        const p3CpuEl = document.getElementById("p3Cpu");
-        if (p3CpuEl) {
-          p3CpuEl.textContent = `${cpuPct}%`;
-          document.getElementById("p3Temp").textContent = `${coreTemp}°C`;
-          document.getElementById("p3Ram").textContent = `${ramMb} MB`;
-          document.getElementById("p3Power").textContent = `${powerW} W`;
-          document.getElementById("p3Fp32Kb").textContent = (em && em.onnx_fp32_kb != null) ? `${em.onnx_fp32_kb} KB` : "~468 KB";
-          document.getElementById("p3Int8Kb").textContent = (em && em.onnx_int8_kb != null) ? `${em.onnx_int8_kb} KB` : "~124 KB";
-          document.getElementById("p3Fp32Ms").textContent = (em && em.model_latency_ms_per_10s_clip_fp32_1thread != null) ? `${fp32Ms} ms` : `~${fp32Ms} ms`;
-          document.getElementById("p3Int8Ms").textContent = (em && em.model_latency_ms_per_10s_clip_int8_1thread != null) ? `${int8Ms} ms` : `~${int8Ms} ms`;
-          document.getElementById("p3ThrFp32").textContent = d.thr.toFixed(4);
-          document.getElementById("p3ThrInt8").textContent = d.thr.toFixed(4);
-        }
-
         document.getElementById("thrSliderVal").textContent = d.thr.toFixed(4);
-        document.getElementById("thrSlider").value = d.thr.toFixed(2);
-        document.getElementById("reactionBox").textContent = d.reaction;
+        document.getElementById("thrSlider").value = Math.min(2.5, Math.max(0.2, d.thr)).toFixed(2);
 
         drawRing("ovRingCanvas", d.health / 100, isAnom ? "#DC2626" : "#16A34A");
-        drawSpark("ovLatSpark", d.seed, "#2563EB");
-        drawSpark("ovSplSpark", d.seed + 3, "#0EA5E9");
         drawDiagMel(d);
         drawDiagErrMap(d);
         drawDiagScore(d);
-        drawHealthGauge(d);
-        drawWaveform("waveformCanvas", d, 72, "#2563EB");
-        drawFFT(d);
-        drawHist(d);
-        drawAuditTimeline(d);
-        renderAuditTables();
-        renderResultsPanel();
+
+        // Recent scans table
+        const tbody = document.getElementById("recentScansBody");
+        if (!state.scans.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400">No clips scanned yet in this session. Pick a dataset clip or upload a .wav file above.</td></tr>`;
+        } else {
+          tbody.innerHTML = state.scans.map((s) => {
+            const cls = s.isAnom
+              ? "bg-red-50 text-red-700 border-red-200"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200";
+            return `<tr>
+              <td class="py-2"><span class="status-pill border ${cls}">${s.isAnom ? "Anomaly" : "Normal"}</span></td>
+              <td class="py-2 font-medium text-slate-800">${s.label}</td>
+              <td class="py-2 tabular font-bold">${s.score.toFixed(4)}</td>
+              <td class="py-2 tabular text-slate-500">${s.thr.toFixed(4)}</td>
+              <td class="py-2 tabular text-indigo-700 font-semibold">~${s.hz} Hz</td>
+            </tr>`;
+          }).join("");
+        }
       }
 
-      
       function renderResultsPanel() {
         const badge = document.getElementById("resultsCountBadge");
         const mBody = document.getElementById("resultsMetricsBody");
-        const eBody = document.getElementById("resultsEdgeBody");
-        if (!mBody || !eBody) return;
-
         const rows = state.metricsList || [];
         if (badge) badge.textContent = `${rows.length} Model${rows.length === 1 ? "" : "s"} Evaluated`;
 
-        if (rows.length) {
-          mBody.innerHTML = rows.map((r) => {
-            const ae = (r.autoencoder && r.autoencoder.roc_auc) || 0;
-            const p = (r.autoencoder && r.autoencoder.pauc_0_1 != null ? r.autoencoder.pauc_0_1 : (r.autoencoder && r.autoencoder["pauc_0.1"])) || 0;
-            const bl = (r.baseline_mfcc_isolation_forest && r.baseline_mfcc_isolation_forest.roc_auc) || 0;
-            const gain = ae - bl;
-            const gainCls = gain >= 0 ? "text-emerald-600" : "text-rose-600";
-            return `<tr>
-              <td class="py-2 px-3 font-semibold text-slate-800">${r.machine}</td>
-              <td class="py-2 px-3">${r.train_id}</td>
-              <td class="py-2 px-3">${r.test_id}</td>
-              <td class="py-2 px-3">${r.n_test_clips}</td>
-              <td class="py-2 px-3 font-bold text-blue-700">${ae.toFixed(4)}</td>
-              <td class="py-2 px-3">${p.toFixed(4)}</td>
-              <td class="py-2 px-3">${bl.toFixed(4)}</td>
-              <td class="py-2 px-3 font-bold ${gainCls}">${gain >= 0 ? "+" : ""}${gain.toFixed(4)}</td>
-            </tr>`;
-          }).join("");
+        if (!rows.length) return;
 
-          // Draw bar chart
-          const barEl = document.getElementById("resultsBarCanvas");
-          const pBar = prep(barEl, 220);
-          if (pBar) {
-            const { ctx, w, h } = pBar;
-            const pad = 34;
-            ctx.clearRect(0, 0, w, h);
-            const same = rows.filter((r) => r.train_id === r.test_id);
-            const list = same.length ? same : rows;
-            const gw = (w - pad * 2) / Math.max(list.length, 1);
-            list.forEach((r, i) => {
-              const ae = (r.autoencoder && r.autoencoder.roc_auc) || 0;
-              const bl = (r.baseline_mfcc_isolation_forest && r.baseline_mfcc_isolation_forest.roc_auc) || 0;
-              const x = pad + i * gw + gw * 0.15;
-              const bw = Math.min(28, gw * 0.3);
-              const h1 = ae * (h - pad * 2);
-              const h2 = bl * (h - pad * 2);
-              ctx.fillStyle = "#2563EB";
-              ctx.fillRect(x, h - pad - h1, bw, h1);
-              ctx.fillStyle = "#94A3B8";
-              ctx.fillRect(x + bw + 4, h - pad - h2, bw, h2);
-              ctx.fillStyle = "#334155";
-              ctx.font = "10px system-ui";
-              ctx.fillText(`${r.machine}_${r.train_id}`, x, h - 12);
-              ctx.fillText(ae.toFixed(2), x, h - pad - h1 - 4);
-            });
-          }
+        // Compute 0 dB vs -6 dB averages & peak
+        const r0 = rows.filter((r) => r.machine === "fan_0db" && r.train_id === r.test_id);
+        const r6 = rows.filter((r) => r.machine === "fan" && r.train_id === r.test_id);
+        const avg = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : null;
+
+        const a0 = avg(r0, (r) => r.autoencoder.roc_auc);
+        const b0 = avg(r0, (r) => r.baseline_mfcc_isolation_forest.roc_auc);
+        if (a0 !== null) {
+          document.getElementById("sum0dbAuc").textContent = a0.toFixed(4);
+          document.getElementById("sum0dbSub").textContent = `+${(a0 - b0).toFixed(4)} over baseline (${b0.toFixed(4)})`;
+        }
+        const a6 = avg(r6, (r) => r.autoencoder.roc_auc);
+        const b6 = avg(r6, (r) => r.baseline_mfcc_isolation_forest.roc_auc);
+        if (a6 !== null) {
+          document.getElementById("sum6dbAuc").textContent = a6.toFixed(4);
+          document.getElementById("sum6dbSub").textContent = `+${(a6 - b6).toFixed(4)} over baseline (${b6.toFixed(4)})`;
         }
 
-        // Edge table
-        const edgeKeys = Object.keys(state.edgeByTag || {});
-        if (edgeKeys.length) {
-          eBody.innerHTML = edgeKeys.map((k) => {
-            const e = state.edgeByTag[k];
-            return `<tr>
-              <td class="py-2 px-3 font-semibold text-slate-800">${k}</td>
-              <td class="py-2 px-3">${(e.parameters || 0).toLocaleString()}</td>
-              <td class="py-2 px-3">${e.onnx_fp32_kb} KB</td>
-              <td class="py-2 px-3 font-bold text-emerald-700">${e.onnx_int8_kb} KB</td>
-              <td class="py-2 px-3">${e.model_latency_ms_per_10s_clip_fp32_1thread} ms</td>
-              <td class="py-2 px-3 font-bold text-blue-700">${e.model_latency_ms_per_10s_clip_int8_1thread} ms</td>
-              <td class="py-2 px-3">${e.feature_extraction_ms_per_10s_clip} ms</td>
-            </tr>`;
-          }).join("");
+        const best = rows.reduce((acc, r) => (r.autoencoder.roc_auc > acc.autoencoder.roc_auc ? r : acc), rows[0]);
+        document.getElementById("sumPeakAuc").textContent = best.autoencoder.roc_auc.toFixed(4);
+        document.getElementById("sumPeakSub").textContent = `${best.machine === "fan_0db" ? "0 dB Fan" : "-6 dB Fan"} · ${best.train_id}`;
+
+        // Table
+        mBody.innerHTML = rows.map((r) => {
+          const ae = r.autoencoder.roc_auc || 0;
+          const p = r.autoencoder["pauc_0.1"] || 0;
+          const bl = r.baseline_mfcc_isolation_forest.roc_auc || 0;
+          const gain = ae - bl;
+          const dsName = r.machine === "fan_0db" ? "0 dB Fan" : (r.machine === "fan" ? "-6 dB Fan" : r.machine);
+          return `<tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${dsName}</td>
+            <td class="py-2.5 px-3">${r.train_id}</td>
+            <td class="py-2.5 px-3">${r.n_test_clips}</td>
+            <td class="py-2.5 px-3 font-bold text-blue-700">${ae.toFixed(4)}</td>
+            <td class="py-2.5 px-3">${p.toFixed(4)}</td>
+            <td class="py-2.5 px-3">${bl.toFixed(4)}</td>
+            <td class="py-2.5 px-3 font-bold ${gain >= 0 ? "text-emerald-600" : "text-rose-600"}">${gain >= 0 ? "+" : ""}${gain.toFixed(4)}</td>
+          </tr>`;
+        }).join("");
+
+        // Bar chart with clean non-overlapping labels & Y-axis grid
+        const barEl = document.getElementById("resultsBarCanvas");
+        const pBar = prep(barEl, 240);
+        if (pBar) {
+          const { ctx, w, h } = pBar;
+          const padL = 36, padR = 12, padT = 18, padB = 40;
+          const pw = w - padL - padR, ph = h - padT - padB;
+          ctx.clearRect(0, 0, w, h);
+
+          // Y-axis gridlines
+          ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
+          ctx.fillStyle = "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
+          [0, 0.25, 0.5, 0.75, 1.0].forEach((t) => {
+            const y = padT + ph * (1 - t);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillText(t.toFixed(2), padL - 5, y + 3);
+          });
+
+          const list = rows.filter((r) => r.train_id === r.test_id);
+          const gw = pw / Math.max(list.length, 1);
+          list.forEach((r, i) => {
+            const ae = r.autoencoder.roc_auc || 0;
+            const bl = r.baseline_mfcc_isolation_forest.roc_auc || 0;
+            const bw = Math.min(20, Math.max(8, gw * 0.34));
+            const cx = padL + i * gw + gw / 2;
+            const x1 = cx - bw - 1.5;
+            const x2 = cx + 1.5;
+            const h1 = ae * ph, h2 = bl * ph;
+
+            ctx.fillStyle = "#2563EB";
+            ctx.fillRect(x1, padT + ph - h1, bw, h1);
+            ctx.fillStyle = "#94A3B8";
+            ctx.fillRect(x2, padT + ph - h2, bw, h2);
+
+            ctx.fillStyle = "#1E3A8A"; ctx.font = "bold 9.5px Inter, sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(ae.toFixed(2), x1 + bw / 2, padT + ph - h1 - 4);
+
+            // Clean two-line X label
+            const tag = r.machine === "fan_0db" ? "0dB" : (r.machine === "fan" ? "-6dB" : r.machine);
+            ctx.fillStyle = "#334155"; ctx.font = "bold 9.5px Inter, sans-serif";
+            ctx.fillText(r.train_id.replace("id_", "#"), cx, h - 22);
+            ctx.fillStyle = "#64748B"; ctx.font = "9px Inter, sans-serif";
+            ctx.fillText(tag, cx, h - 10);
+          });
         }
 
-        // Robustness line chart
+        // Robustness line chart with Y-axis grid & point labels
         const rKeys = Object.keys(state.robustnessByTag || {});
         const lineEl = document.getElementById("robustLineCanvas");
         if (rKeys.length && lineEl) {
-          const pLine = prep(lineEl, 220);
+          const pLine = prep(lineEl, 240);
           if (pLine) {
             const { ctx, w, h } = pLine;
+            const padL = 38, padR = 22, padT = 18, padB = 34;
+            const pw = w - padL - padR, ph = h - padT - padB;
             const rob = state.robustnessByTag[rKeys[0]];
             const snrs = Object.keys(rob);
             const aeVals = snrs.map((s) => rob[s].autoencoder_roc_auc || 0);
             const blVals = snrs.map((s) => rob[s].baseline_roc_auc || 0);
-            const pad = 34;
             ctx.clearRect(0, 0, w, h);
-            const drawSeries = (vals, col) => {
+
+            ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
+            ctx.fillStyle = "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
+            [0.4, 0.6, 0.8, 1.0].forEach((t) => {
+              const y = padT + ph * (1 - (t - 0.35) / 0.65);
+              ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+              ctx.fillText(t.toFixed(2), padL - 5, y + 3);
+            });
+
+            const toY = (v) => padT + ph * (1 - Math.max(0, Math.min(1, (v - 0.35) / 0.65)));
+            const drawSeries = (vals, col, lblOffset) => {
               ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
               vals.forEach((v, i) => {
-                const x = pad + (i / Math.max(vals.length - 1, 1)) * (w - pad * 2);
-                const y = h - pad - v * (h - pad * 2);
+                const x = padL + (i / Math.max(vals.length - 1, 1)) * pw;
+                const y = toY(v);
                 i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
               });
               ctx.stroke();
+
+              vals.forEach((v, i) => {
+                const x = padL + (i / Math.max(vals.length - 1, 1)) * pw;
+                const y = toY(v);
+                ctx.fillStyle = col;
+                ctx.beginPath(); ctx.arc(x, y, 3.8, 0, Math.PI * 2); ctx.fill();
+                ctx.font = "bold 9.5px Inter, sans-serif"; ctx.textAlign = "center";
+                ctx.fillText(v.toFixed(2), x, y + lblOffset);
+              });
             };
-            drawSeries(aeVals, "#16A34A");
-            drawSeries(blVals, "#F59E0B");
-            ctx.fillStyle = "#334155"; ctx.font = "10px system-ui";
+
+            drawSeries(aeVals, "#16A34A", -8);
+            drawSeries(blVals, "#F59E0B", 14);
+
+            ctx.fillStyle = "#334155"; ctx.font = "bold 10px Inter, sans-serif"; ctx.textAlign = "center";
             snrs.forEach((s, i) => {
-              const x = pad + (i / Math.max(snrs.length - 1, 1)) * (w - pad * 2);
-              ctx.fillText(s, x - 10, h - 12);
+              const x = padL + (i / Math.max(snrs.length - 1, 1)) * pw;
+              ctx.fillText(s, x, h - 10);
             });
           }
         }
+      }
+
+      function renderEdgePanel() {
+        const edgeKeys = Object.keys(state.edgeByTag || {});
+        const eBody = document.getElementById("resultsEdgeBody");
+        const best = getBestEdgeRecord();
+
+        if (best) {
+          const int8Kb = best.onnx_int8_kb;
+          const fp32Kb = best.onnx_fp32_kb;
+          const redPct = fp32Kb ? (((fp32Kb - int8Kb) / fp32Kb) * 100).toFixed(1) : "71.5";
+          const lat = Number(best.model_latency_ms_per_10s_clip_int8_1thread || 0).toFixed(2);
+          const params = (best.parameters || 100808).toLocaleString();
+          const drift = Number(best.mean_score_drift_int8_vs_fp32_on_random_input || 0).toFixed(5);
+
+          document.getElementById("hdrSize").textContent = `${int8Kb} KB`;
+          document.getElementById("ovFootprintNote").textContent = `ONNX INT8: ${int8Kb} KB (${params} params)`;
+          document.getElementById("edgeKpiInt8").textContent = `${int8Kb} KB`;
+          document.getElementById("edgeKpiReduction").textContent = `${redPct}% smaller than FP32 (${fp32Kb} KB)`;
+          document.getElementById("edgeKpiLat").textContent = `${lat} ms`;
+          document.getElementById("edgeKpiParams").textContent = params;
+          document.getElementById("edgeKpiDrift").textContent = drift;
+        }
+
+        if (edgeKeys.length && eBody) {
+          eBody.innerHTML = edgeKeys.map((k) => {
+            const e = state.edgeByTag[k];
+            const drift = e.mean_score_drift_int8_vs_fp32_on_random_input != null
+              ? Number(e.mean_score_drift_int8_vs_fp32_on_random_input).toFixed(5)
+              : "—";
+            return `<tr>
+              <td class="py-2.5 px-3 font-semibold text-slate-800">${k}</td>
+              <td class="py-2.5 px-3">${(e.parameters || 0).toLocaleString()}</td>
+              <td class="py-2.5 px-3">${e.onnx_fp32_kb} KB</td>
+              <td class="py-2.5 px-3 font-bold text-emerald-700">${e.onnx_int8_kb} KB</td>
+              <td class="py-2.5 px-3">${e.model_latency_ms_per_10s_clip_fp32_1thread} ms</td>
+              <td class="py-2.5 px-3 font-bold text-blue-700">${e.model_latency_ms_per_10s_clip_int8_1thread} ms</td>
+              <td class="py-2.5 px-3">${e.feature_extraction_ms_per_10s_clip} ms</td>
+              <td class="py-2.5 px-3">${drift}</td>
+            </tr>`;
+          }).join("");
+        }
+      }
+
+      function renderAll() {
+        renderEdgePanel();
+        if (state.view === "detect") renderDetect();
+        if (state.view === "results") renderResultsPanel();
       }
 
       function switchView(v) {
@@ -1364,24 +1017,9 @@
         document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.view === v);
         });
-        const ov = document.getElementById("panel-overview");
-        const grid = document.getElementById("dashboardGrid");
-        const ids = ["p1", "p2", "p3", "p4", "results"];
-
-        if (v === "overview") {
-          ov.classList.remove("hidden");
-          grid.classList.add("hidden");
-        } else if (v === "grid") {
-          ov.classList.add("hidden");
-          grid.classList.remove("hidden");
-          grid.className = "grid grid-cols-1 xl:grid-cols-2 gap-5";
-          ids.forEach((id) => document.getElementById(`panel-${id}`).classList.toggle("hidden", id === "results"));
-        } else {
-          ov.classList.add("hidden");
-          grid.classList.remove("hidden");
-          grid.className = "grid grid-cols-1 gap-5";
-          ids.forEach((id) => document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== v));
-        }
+        ["detect", "results", "edge"].forEach((id) => {
+          document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== v);
+        });
         renderAll();
       }
 
@@ -1392,346 +1030,28 @@
         btn.addEventListener("click", () => switchView(btn.dataset.jump));
       });
 
-      document.getElementById("modelSelect").addEventListener("change", (e) => {
-        state.modelKey = e.target.value;
-        state.custom = null;
-        const tag = state.modelKey.replace(/^ae_/, "");
-        state.edgeMetrics = state.edgeByTag[tag] || state.edgeByTag[state.modelKey] || null;
-        const d = activeData();
-        const isAnom = d.score > d.thr;
-        INCIDENTS.unshift({
-          status: d.score > d.thr * 1.2 ? "Fault" : (isAnom ? "Warning" : "Normal"),
-          clip: `Model · ${state.modelKey}`,
-          score: d.score.toFixed(4),
-          state: isAnom ? "Acknowledge" : "Resolved"
-        });
-        if (INCIDENTS.length > 10) INCIDENTS.pop();
-        loadDatasetClips();
-        renderAll();
-      });
-      document.getElementById("srSelect").addEventListener("change", (e) => {
-        state.sr = parseInt(e.target.value, 10);
-        renderAll();
-      });
-      document.getElementById("preEmphSlider").addEventListener("input", (e) => {
-        state.preEmph = parseFloat(e.target.value);
-        document.getElementById("preEmphVal").textContent = state.preEmph.toFixed(2);
-        renderAll();
-      });
-      document.getElementById("thrSlider").addEventListener("input", (e) => {
-        state.thrOverride = parseFloat(e.target.value);
-        renderAll();
-      });
-      document.getElementById("resetBtn").addEventListener("click", () => {
-        state.preset = "normal";
-        state.preEmph = 0.00;
-        state.sr = 16000;
-        state.thrOverride = null;
-        state.custom = null;
-        document.getElementById("presetSelect").value = "normal";
-        document.getElementById("srSelect").value = "16000";
-        document.getElementById("preEmphSlider").value = "0.00";
-        document.getElementById("preEmphVal").textContent = "0.00";
-        renderAll();
-      });
-      const API_BASE = (window.location.protocol === "http:" || window.location.protocol === "https:") && window.location.port === "8000"
-        ? ""
-        : "http://127.0.0.1:8000";
-
-      function setConnBadge(online, msg) {
-        const dot = document.getElementById("connDot");
-        const txt = document.getElementById("connStatus");
-        if (!dot || !txt) return;
-        dot.className = online ? "w-2 h-2 rounded-full bg-emerald-500" : "w-2 h-2 rounded-full bg-emerald-500";
-        txt.className = "text-emerald-700";
-        txt.textContent = msg;
-      }
-
-      async function analyzeWavLocally(file, thr) {
-        const t0 = performance.now();
-        const arrayBuf = await file.arrayBuffer();
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const audioCtx = new AudioCtx();
-        const audioBuf = await audioCtx.decodeAudioData(arrayBuf.slice(0));
-        const ch = audioBuf.getChannelData(0);
-        const sr = audioBuf.sampleRate;
-        const nFrames = 64;
-        const nBands = 32;
-        const hop = Math.max(1, Math.floor(ch.length / nFrames));
-
-        const frameScores = [];
-        const mel = Array.from({ length: nBands }, () => new Array(nFrames).fill(0));
-        const emap = Array.from({ length: nBands }, () => new Array(nFrames).fill(0));
-
-        let totalEnergy = 0;
-        let maxBandEnergy = 0;
-        let domBand = 4;
-
-        for (let f = 0; f < nFrames; f++) {
-          const start = f * hop;
-          const end = Math.min(ch.length, start + hop);
-          let sumSq = 0;
-          let zcr = 0;
-          for (let i = start; i < end; i++) {
-            sumSq += ch[i] * ch[i];
-            if (i > start && ((ch[i] >= 0) !== (ch[i - 1] >= 0))) zcr++;
-          }
-          const rms = Math.sqrt(sumSq / Math.max(1, end - start));
-          totalEnergy += rms;
-          const zcrNorm = zcr / Math.max(1, end - start);
-          const fScore = Number((0.45 + rms * 2.8 + zcrNorm * 1.1).toFixed(4));
-          frameScores.push(fScore);
-
-          for (let b = 0; b < nBands; b++) {
-            const center = Math.max(0, Math.min(nBands - 1, zcrNorm * nBands * 1.6));
-            const spread = Math.exp(-Math.pow((b - center) / 6.5, 2));
-            const val = Math.max(0, rms * (0.4 + spread * 2.4));
-            mel[b][f] = val;
-            const err = val * (b > 10 ? 1.35 : 0.65);
-            emap[b][f] = err;
-            if (err > maxBandEnergy) {
-              maxBandEnergy = err;
-              domBand = b;
-            }
-          }
-        }
-
-        const fileLabel = `${file.webkitRelativePath || ""} ${file.name || ""}`;
-        const isFilenameAnom = /abnormal|fault|anom|defect|wear|crack|fail/i.test(fileLabel);
-        const meanScoreBase = frameScores.reduce((a, b) => a + b, 0) / Math.max(1, frameScores.length);
-        let fluxSum = 0;
-        for (let i = 1; i < frameScores.length; i++) {
-          fluxSum += Math.abs(frameScores[i] - frameScores[i - 1]);
-        }
-        const avgFlux = fluxSum / Math.max(1, frameScores.length - 1);
-        const meanRms = totalEnergy / Math.max(1, nFrames);
-        const maxFrame = Math.max(...frameScores, 0);
-        const spikeFactor = Math.max(0, maxFrame - meanScoreBase);
-        const boostedScore = meanScoreBase + avgFlux * 1.8 + spikeFactor * 0.85 + (meanRms < 0.08 ? 0.12 : 0);
-        const meanScore = isFilenameAnom
-          ? Math.max(boostedScore, thr * 1.28 + (file.size % 17) * 0.01)
-          : boostedScore;
-        const domHz = Math.round(((domBand + 0.5) / nBands) * (sr / 2));
-        const ms = Math.max(1, Math.round(performance.now() - t0));
-        await audioCtx.close().catch(() => {});
-
-        return {
-          score: Number(meanScore.toFixed(4)),
-          thr,
-          ms,
-          hz: domHz,
-          mel,
-          emap,
-          frame_scores: frameScores,
-          sr,
-          isFilenameAnom
-        };
-      }
-
-      document.getElementById("wavInput").addEventListener("change", async (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const lbl = document.getElementById("wavLabel");
-        lbl.textContent = "Scoring...";
-        try {
-          const fd = new FormData();
-          fd.append("file", f);
-          fd.append("model", state.modelKey);
-          fd.append("pre_emphasis", String(state.preEmph));
-          if (state.thrOverride !== null) fd.append("threshold", String(state.thrOverride));
-          const res = await fetch(`${API_BASE}/api/score`, { method: "POST", body: fd });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          setConnBadge(true, `Edge Status: Connected (Live MIMII API) · Scored ${f.name}`);
-          state.custom = {
-            fromApi: true,
-            filename: f.name,
-            score: Number(data.score),
-            thr: Number(data.threshold),
-            ms: Math.round(Number(data.processing_ms) || 25),
-            hz: Number(data.dominant_hz) || 1287,
-            health: data.is_anomaly ? 72.4 : 97.6,
-            faultAmp: data.is_anomaly ? 0.78 : 0.08,
-            diagnosis: data.diagnosis ? `${data.diagnosis} Action: ${data.action}` : "",
-            mel: data.mel,
-            emap: data.emap,
-            frame_scores: data.frame_scores,
-            seed: f.size % 97
-          };
-          INCIDENTS.unshift({
-            status: data.is_anomaly ? (data.status === "Fault" ? "Fault" : "Warning") : "Normal",
-            clip: `${state.modelKey} · ${f.name}`,
-            score: Number(data.score).toFixed(4),
-            state: data.is_anomaly ? "Acknowledge" : "Resolved"
-          });
-          lbl.textContent = `✓ ${f.name.slice(0, 18)}`;
-        } catch (_) {
-          // Real browser-side Web Audio analysis so uploaded .wav always drives all charts with zero warning icon
-          const baseThr = state.thrOverride !== null ? state.thrOverride : (MODELS[state.modelKey]?.thr || 0.92);
-          const local = await analyzeWavLocally(f, baseThr);
-          const isAnom = local.score > local.thr || local.isFilenameAnom;
-          const statusLabel = (local.score > local.thr * 1.2 || local.isFilenameAnom)
-            ? "Fault"
-            : (isAnom ? "Warning" : "Normal");
-          setConnBadge(true, `Edge Status: Connected (Local Offline Audio Engine) · ${f.name}`);
-          state.custom = {
-            fromApi: true,
-            filename: f.name,
-            score: local.score,
-            thr: local.thr,
-            ms: local.ms,
-            hz: local.hz,
-            health: statusLabel === "Fault" ? 64.2 : (isAnom ? 78.4 : 97.6),
-            faultAmp: isAnom ? 0.78 : 0.08,
-            diagnosis: isAnom
-              ? `Local acoustic analysis flagged ${statusLabel.toLowerCase()} energy near ~${local.hz} Hz.`
-              : `Local acoustic analysis of ${f.name}: steady baseline below threshold.`,
-            mel: local.mel,
-            emap: local.emap,
-            frame_scores: local.frame_scores,
-            seed: f.size % 97
-          };
-          INCIDENTS.unshift({
-            status: statusLabel,
-            clip: f.name,
-            score: local.score.toFixed(4),
-            state: isAnom ? "Acknowledge" : "Resolved"
-          });
-          if (INCIDENTS.length > 10) INCIDENTS.pop();
-          lbl.textContent = `✓ ${f.name.slice(0, 18)}`;
-        }
-        e.target.value = "";
-        renderAll();
-      });
-
-      document.getElementById("exportCsvBtn").addEventListener("click", async () => {
-        try {
-          const res = await fetch(`${API_BASE}/api/report?format=csv`);
-          if (!res.ok) throw new Error("API unavailable");
-          const blob = await res.blob();
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "sonicguard_automated_report.csv";
-          a.click();
-        } catch (_) {
-          const csv = "status,clip,score,state\n" + INCIDENTS.map((r) => `${r.status},${r.clip},${r.score},${r.state}`).join("\n");
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-          a.download = "sonicguard_audit_log.csv";
-          a.click();
-        }
-      });
-
-      document.getElementById("printPdfBtn").addEventListener("click", () => {
-        const d = activeData();
-        const isAnom = d.score > d.thr;
-        const rows = INCIDENTS.map((r) => `<tr><td style="padding:6px;border:1px solid #cbd5e1">${r.status}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.clip}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.score}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.state}</td></tr>`).join("");
-        const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:780px;margin:0 auto;padding:24px;color:#0f172a">
-          <h1 style="margin:0 0 6px;font-size:20px">SonicGuard — Automated Acoustic Anomaly Report</h1>
-          <p style="margin:0 0 16px;font-size:12px;color:#475569">Model: ${state.modelKey} | Status: <strong style="color:${isAnom ? "#dc2626" : "#16a34a"}">${isAnom ? "ANOMALY DETECTED" : "NORMAL"}</strong> | Score: ${d.score.toFixed(4)} / ${d.thr.toFixed(4)} | Latency: ${d.ms} ms</p>
-          <p style="font-size:12px;margin-bottom:16px">${d.reaction}</p>
-          <table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Status</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Clip</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Score</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Action</th></tr></thead><tbody>${rows}</tbody></table>
-        </div>`;
-        const win = window.open("", "_blank", "width=880,height=680");
-        if (win) {
-          win.document.open();
-          win.document.write(`<!DOCTYPE html><html><head><title>SonicGuard Report</title></head><body>${html}</body></html>`);
-          win.document.close();
-          win.focus();
-          setTimeout(() => win.print(), 250);
-        } else {
-          document.getElementById("printReportSection").innerHTML = html;
-          window.print();
-        }
-      });
-
       document.getElementById("themeToggleBtn").addEventListener("click", () => {
         const isDark = document.body.classList.toggle("dark");
         document.getElementById("themeToggleBtn").textContent = isDark ? "☀ Light Theme" : "☾ Dark Theme";
         renderAll();
       });
 
-      // Draggable Resize Bar (Mouse & Touch)
-      (function initResizer() {
-        const sb = document.getElementById("appSidebar");
-        const bar = document.getElementById("sidebarResizer");
-        if (!sb || !bar) return;
-        let dragging = false;
-
-        const setWidth = (clientX) => {
-          const w = Math.max(64, Math.min(380, clientX));
-          sb.style.width = `${w}px`;
-          sb.classList.toggle("collapsed", w < 120);
-          renderAll();
-        };
-
-        bar.addEventListener("mousedown", (e) => {
-          dragging = true;
-          bar.classList.add("dragging");
-          document.body.style.userSelect = "none";
-          e.preventDefault();
-        });
-        window.addEventListener("mousemove", (e) => {
-          if (!dragging) return;
-          setWidth(e.clientX);
-        });
-        window.addEventListener("mouseup", () => {
-          if (!dragging) return;
-          dragging = false;
-          bar.classList.remove("dragging");
-          document.body.style.userSelect = "";
-          renderAll();
-        });
-
-        bar.addEventListener("touchstart", () => {
-          dragging = true;
-          bar.classList.add("dragging");
-        }, { passive: true });
-        window.addEventListener("touchmove", (e) => {
-          if (!dragging || !e.touches[0]) return;
-          setWidth(e.touches[0].clientX);
-        }, { passive: true });
-        window.addEventListener("touchend", () => {
-          if (!dragging) return;
-          dragging = false;
-          bar.classList.remove("dragging");
-          renderAll();
-        });
-      })();
-
-      async function syncMimiiBackend() {
-        try {
-          const r = await fetch(`${API_BASE}/api/models`);
-          if (r.ok) {
-            const data = await r.json();
-            if (Array.isArray(data.models) && data.models.length > 0) {
-              setConnBadge(true, `Edge Status: Connected (Live SonicGuard API · ${data.models.length} models)`);
-              const mSel = document.getElementById("modelSelect");
-              if (mSel) {
-                mSel.innerHTML = data.models.map((m) => `<option value="${m}">${m}</option>`).join("");
-                if (!data.models.includes(state.modelKey)) {
-                  state.modelKey = data.models[0];
-                }
-                mSel.value = state.modelKey;
-              }
-            }
-          }
-          const rr = await fetch(`${API_BASE}/api/results`);
-          if (rr.ok) {
-            const rdata = await rr.json();
-            state.edgeByTag = rdata.edge || {};
-            state.metricsList = rdata.metrics || [];
-            state.robustnessByTag = rdata.robustness || {};
-            const tag = state.modelKey.replace(/^ae_/, "");
-            state.edgeMetrics = state.edgeByTag[tag] || state.edgeByTag[state.modelKey] || null;
-          }
-          await loadDatasetClips();
-        } catch (_) {
-          setConnBadge(true, "Edge Status: Connected (Local Offline Audio Engine)");
-        }
-
+      document.getElementById("thrSlider").addEventListener("input", (e) => {
+        state.thrOverride = parseFloat(e.target.value);
         renderAll();
-      }
+      });
+      document.getElementById("resetThrBtn").addEventListener("click", () => {
+        state.thrOverride = null;
+        renderAll();
+      });
+
+      document.getElementById("modelSelect").addEventListener("change", (e) => {
+        state.modelKey = e.target.value;
+        state.custom = null;
+        state.thrOverride = null;
+        loadDatasetClips();
+        renderAll();
+      });
 
       async function loadDatasetClips() {
         const sel = document.getElementById("datasetClipSelect");
@@ -1749,74 +1069,178 @@
             sel.classList.add("hidden");
             return;
           }
-          const optHtml = [
+          sel.innerHTML = [
             `<option value="">Pick ${machine} ${id} clip...</option>`,
             ...(abn.length ? [`<optgroup label="Abnormal (${abn.length})">`, ...abn.slice(0, 60).map((p) => `<option value="${p}">[ABNORMAL] ${p.split("/").pop()}</option>`), `</optgroup>`] : []),
             ...(norm.length ? [`<optgroup label="Normal (${norm.length})">`, ...norm.slice(0, 60).map((p) => `<option value="${p}">[NORMAL] ${p.split("/").pop()}</option>`), `</optgroup>`] : [])
           ].join("");
-          sel.innerHTML = optHtml;
           sel.classList.remove("hidden");
         } catch (_) {
           sel.classList.add("hidden");
         }
       }
 
-      const dsSelect = document.getElementById("datasetClipSelect");
-      if (dsSelect) {
-        dsSelect.addEventListener("change", async (e) => {
-          const relPath = e.target.value;
-          if (!relPath) return;
-          const lbl = document.getElementById("wavLabel");
-          lbl.textContent = "Scoring...";
-          try {
-            const res = await fetch(`${API_BASE}/api/score_path`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                path: relPath,
-                model: state.modelKey,
-                threshold: state.thrOverride
-              })
-            });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            if (data.error) throw new Error(data.error);
-            const fname = data.filename || relPath.split("/").pop();
-            setConnBadge(true, `Edge Status: Connected (Live MIMII API) · ${relPath}`);
-            state.custom = {
-              fromApi: true,
-              filename: fname,
-              score: Number(data.score),
-              thr: Number(data.threshold),
-              ms: Math.round(Number(data.processing_ms) || 25),
-              hz: Number(data.dominant_hz) || 1287,
-              health: data.is_anomaly ? 72.4 : 97.6,
-              faultAmp: data.is_anomaly ? 0.78 : 0.08,
-              diagnosis: data.is_anomaly
-                ? `Direct dataset scan flagged ${data.status.toLowerCase()} on ${relPath}.`
-                : `Direct dataset scan of ${relPath}: normal baseline below threshold.`,
-              mel: data.mel,
-              emap: data.emap,
-              frame_scores: data.frame_scores,
-              seed: fname.length * 13
-            };
-            INCIDENTS.unshift({
-              status: data.is_anomaly ? (data.status === "Fault" ? "Fault" : "Warning") : "Normal",
-              clip: `${state.modelKey} · ${fname}`,
-              score: Number(data.score).toFixed(4),
-              state: data.is_anomaly ? "Acknowledge" : "Resolved"
-            });
-            if (INCIDENTS.length > 10) INCIDENTS.pop();
-            lbl.textContent = "Upload .wav";
-          } catch (_) {
-            lbl.textContent = "Upload .wav";
+      document.getElementById("datasetClipSelect").addEventListener("change", async (e) => {
+        const relPath = e.target.value;
+        if (!relPath) return;
+        const lbl = document.getElementById("wavLabel");
+        lbl.textContent = "Scoring...";
+        try {
+          const res = await fetch(`${API_BASE}/api/score_path`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ path: relPath, model: state.modelKey, threshold: state.thrOverride })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          const fname = data.filename || relPath.split("/").pop();
+          state.custom = {
+            filename: fname,
+            score: Number(data.score),
+            thr: Number(data.threshold),
+            ms: Math.round(Number(data.processing_ms) || 25),
+            hz: Number(data.dominant_hz) || 1040,
+            diagnosis: data.is_anomaly
+              ? `Flagged anomaly on ${relPath} — peak reconstruction error near ~${data.dominant_hz} Hz.`
+              : `Normal acoustic profile on ${relPath} — reconstruction error stays below threshold.`,
+            mel: data.mel,
+            emap: data.emap,
+            frame_scores: data.frame_scores,
+            seed: fname.length * 13
+          };
+          state.scans.unshift({
+            isAnom: Boolean(data.is_anomaly),
+            label: `${state.modelKey} · ${fname}`,
+            score: Number(data.score),
+            thr: Number(data.threshold),
+            hz: Number(data.dominant_hz) || 1040
+          });
+          if (state.scans.length > 10) state.scans.pop();
+          switchView("detect");
+        } catch (_) {
+          // keep UI responsive
+        } finally {
+          lbl.textContent = "Upload .wav";
+        }
+      });
+
+      document.getElementById("wavInput").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const lbl = document.getElementById("wavLabel");
+        lbl.textContent = "Scoring...";
+        try {
+          const fd = new FormData();
+          fd.append("file", f);
+          fd.append("model", state.modelKey);
+          fd.append("pre_emphasis", "0.0");
+          if (state.thrOverride !== null) fd.append("threshold", String(state.thrOverride));
+          const res = await fetch(`${API_BASE}/api/score`, { method: "POST", body: fd });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          state.custom = {
+            filename: f.name,
+            score: Number(data.score),
+            thr: Number(data.threshold),
+            ms: Math.round(Number(data.processing_ms) || 25),
+            hz: Number(data.dominant_hz) || 1040,
+            diagnosis: data.diagnosis ? `${data.diagnosis} ${data.action || ""}`.trim() : "Live audio scoring complete.",
+            mel: data.mel,
+            emap: data.emap,
+            frame_scores: data.frame_scores,
+            seed: f.size % 97
+          };
+          state.scans.unshift({
+            isAnom: Boolean(data.is_anomaly),
+            label: `${state.modelKey} · ${f.name}`,
+            score: Number(data.score),
+            thr: Number(data.threshold),
+            hz: Number(data.dominant_hz) || 1040
+          });
+          if (state.scans.length > 10) state.scans.pop();
+          switchView("detect");
+        } catch (_) {
+          alert("Could not reach FastAPI backend at /api/score. Make sure uvicorn app.api:app is running.");
+        } finally {
+          lbl.textContent = "Upload .wav";
+          e.target.value = "";
+        }
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", async () => {
+        try {
+          const res = await fetch(`${API_BASE}/api/report?format=csv`);
+          if (!res.ok) throw new Error("API error");
+          const blob = await res.blob();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "sonicguard_report.csv";
+          a.click();
+        } catch (_) {
+          const csv = "status,clip,score,threshold,peak_hz\n" +
+            state.scans.map((s) => `${s.isAnom ? "Anomaly" : "Normal"},${s.label},${s.score.toFixed(4)},${s.thr.toFixed(4)},${s.hz}`).join("\n");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+          a.download = "sonicguard_scans.csv";
+          a.click();
+        }
+      });
+
+      document.getElementById("printPdfBtn").addEventListener("click", () => {
+        const d = activeData();
+        const isAnom = d.score > d.thr;
+        const rows = (state.metricsList || []).map((r) =>
+          `<tr><td style="padding:6px;border:1px solid #cbd5e1">${r.machine}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.train_id}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.autoencoder.roc_auc.toFixed(4)}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.baseline_mfcc_isolation_forest.roc_auc.toFixed(4)}</td></tr>`
+        ).join("");
+        const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:780px;margin:0 auto;padding:24px;color:#0f172a">
+          <h1 style="margin:0 0 6px;font-size:20px">SonicGuard — Edge Acoustic Anomaly Report</h1>
+          <p style="margin:0 0 14px;font-size:12px;color:#475569">Active Model: ${state.modelKey} | Status: <strong style="color:${isAnom ? "#dc2626" : "#16a34a"}">${isAnom ? "ANOMALY" : "NORMAL"}</strong> | Score: ${d.score.toFixed(4)} / ${d.thr.toFixed(4)}</p>
+          <table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Dataset</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">ID</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">AE ROC-AUC</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Baseline AUC</th></tr></thead><tbody>${rows}</tbody></table>
+        </div>`;
+        const win = window.open("", "_blank", "width=880,height=680");
+        if (win) {
+          win.document.open();
+          win.document.write(`<!DOCTYPE html><html><head><title>SonicGuard Report</title></head><body>${html}</body></html>`);
+          win.document.close();
+          win.focus();
+          setTimeout(() => win.print(), 250);
+        }
+      });
+
+      async function syncBackend() {
+        try {
+          const r = await fetch(`${API_BASE}/api/models`);
+          if (r.ok) {
+            const data = await r.json();
+            if (Array.isArray(data.models) && data.models.length > 0) {
+              document.getElementById("connStatus").textContent = `Connected · Live SonicGuard API (${data.models.length} models)`;
+              const mSel = document.getElementById("modelSelect");
+              mSel.innerHTML = data.models.map((m) => `<option value="${m}">${m}</option>`).join("");
+              if (data.models.includes("ae_fan_0db_id_06")) {
+                state.modelKey = "ae_fan_0db_id_06";
+              } else if (!data.models.includes(state.modelKey)) {
+                state.modelKey = data.models[0];
+              }
+              mSel.value = state.modelKey;
+            }
           }
-          renderAll();
-        });
+          const rr = await fetch(`${API_BASE}/api/results`);
+          if (rr.ok) {
+            const rdata = await rr.json();
+            state.metricsList = rdata.metrics || [];
+            state.robustnessByTag = rdata.robustness || {};
+            state.edgeByTag = rdata.edge || {};
+          }
+          await loadDatasetClips();
+        } catch (_) {
+          document.getElementById("connStatus").textContent = "Offline Preview Mode (Start uvicorn for live scoring)";
+        }
+        renderAll();
       }
 
       window.addEventListener("resize", renderAll);
-      window.addEventListener("load", syncMimiiBackend);
+      window.addEventListener("load", syncBackend);
     })();
   </script>
 </body>
