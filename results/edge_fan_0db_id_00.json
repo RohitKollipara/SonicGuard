@@ -1,0 +1,12 @@
+{
+  "parameters": 100808,
+  "pytorch_ckpt_kb": 411.2,
+  "onnx_fp32_kb": 399.8,
+  "onnx_int8_kb": 113.9,
+  "under_1mb": true,
+  "model_latency_ms_per_10s_clip_fp32_1thread": 2.489,
+  "model_latency_ms_per_10s_clip_int8_1thread": 2.108,
+  "feature_extraction_ms_per_10s_clip": 579.08,
+  "mean_score_drift_int8_vs_fp32_on_random_input": 0.00014388561248779297,
+  "note": "Measured on a laptop CPU limited to 1 thread, not on a real edge device."
+}

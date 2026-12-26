@@ -1,0 +1,15 @@
+{
+  "machine": "fan_0db",
+  "train_id": "id_02",
+  "test_id": "id_02",
+  "n_test_clips": 718,
+  "n_abnormal": 359,
+  "autoencoder": {
+    "roc_auc": 0.9468501951412542,
+    "pauc_0.1": 0.7712863641245555
+  },
+  "baseline_mfcc_isolation_forest": {
+    "roc_auc": 0.798853205670347,
+    "pauc_0.1": 0.6046618279857511
+  }
+}

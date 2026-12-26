@@ -1,0 +1,22 @@
+{
+  "clean": {
+    "autoencoder_roc_auc": 0.8810782606026658,
+    "baseline_roc_auc": 0.5833518772876206
+  },
+  "20dB": {
+    "autoencoder_roc_auc": 0.9212713223501968,
+    "baseline_roc_auc": 0.5646979381680619
+  },
+  "10dB": {
+    "autoencoder_roc_auc": 0.9005992894468274,
+    "baseline_roc_auc": 0.5686727388525257
+  },
+  "0dB": {
+    "autoencoder_roc_auc": 0.722815202461614,
+    "baseline_roc_auc": 0.6521128597846855
+  },
+  "-5dB": {
+    "autoencoder_roc_auc": 0.5004412182226963,
+    "baseline_roc_auc": 0.7167225543082081
+  }
+}
