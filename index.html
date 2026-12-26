@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SonicGuard — Edge Acoustic Anomaly Detection</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -92,44 +94,153 @@
     #appSidebar::-webkit-scrollbar-thumb,
     #mainScrollPane::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 9999px; }
 
-    /* Dark Mode */
-    body.dark { background-color: #090D16; color: #F1F5F9; }
-    body.dark #appSidebar { background: #0F172A !important; border-color: #1E293B !important; }
-    body.dark header { background: #0F172A !important; border-color: #1E293B !important; }
-    body.dark .ui-card { background: #111827; border-color: #1F2937; }
-    body.dark .nav-btn { color: #94A3B8; }
-    body.dark .nav-btn:hover { background: #1E293B; color: #F8FAFC; }
-    body.dark .nav-btn.active {
-      background: rgba(37, 99, 235, 0.22);
-      border-color: rgba(96, 165, 250, 0.45);
-      color: #93C5FD;
+    /* Premium Obsidian / Zinc Dark Theme (Linear & Vercel inspired) */
+    body.dark {
+      background-color: #09090B;
+      color: #F4F4F5;
     }
-    body.dark .ctrl-btn { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+    body.dark #appSidebar {
+      background: #0C0C0E !important;
+      border-color: #1F1F23 !important;
+    }
+    body.dark header {
+      background: rgba(12, 12, 14, 0.88) !important;
+      backdrop-filter: blur(12px);
+      border-color: #1F1F23 !important;
+    }
+    body.dark .ui-card {
+      background: #121215 !important;
+      background-image: none !important;
+      border-color: #232328 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    body.dark .nav-btn { color: #A1A1AA; }
+    body.dark .nav-btn:hover { background: #18181B; color: #FAFAFA; }
+    body.dark .nav-btn.active {
+      background: rgba(59, 130, 246, 0.12) !important;
+      border-color: rgba(59, 130, 246, 0.32) !important;
+      color: #93C5FD !important;
+      box-shadow: none;
+    }
+    body.dark .nav-btn span.bg-blue-100 { background: rgba(59, 130, 246, 0.18) !important; color: #60A5FA !important; }
+    body.dark .nav-btn span.bg-indigo-100 { background: rgba(99, 102, 241, 0.18) !important; color: #818CF8 !important; }
+    body.dark .nav-btn span.bg-emerald-100 { background: rgba(16, 185, 129, 0.18) !important; color: #34D399 !important; }
+    body.dark .ctrl-btn {
+      background: #18181B !important;
+      border-color: #27272A !important;
+      color: #E4E4E7 !important;
+    }
+    body.dark .ctrl-btn:hover {
+      background: #222226 !important;
+      border-color: #3F3F46 !important;
+    }
     body.dark .text-slate-900,
     body.dark .text-slate-800,
-    body.dark .text-slate-700 { color: #F1F5F9 !important; }
+    body.dark .text-slate-700 { color: #F4F4F5 !important; }
     body.dark .text-slate-600,
-    body.dark .text-slate-500 { color: #94A3B8 !important; }
+    body.dark .text-slate-500 { color: #A1A1AA !important; }
+    body.dark .text-slate-400 { color: #71717A !important; }
+
+    /* Elevated surfaces & inputs */
     body.dark .bg-white,
     body.dark .bg-slate-50,
-    body.dark .bg-slate-100 {
-      background-color: #1E293B !important;
-      border-color: #334155 !important;
-      color: #E2E8F0 !important;
+    body.dark .bg-slate-100,
+    body.dark .bg-slate-50\/70 {
+      background-color: #18181B !important;
+      border-color: #27272A !important;
+      color: #F4F4F5 !important;
+    }
+    body.dark select {
+      background-color: #111114 !important;
+      border-color: #2E2E34 !important;
+      color: #F4F4F5 !important;
+    }
+    body.dark select:focus {
+      border-color: #3B82F6 !important;
     }
     body.dark .border-slate-100,
     body.dark .border-slate-200,
-    body.dark .border-slate-300 { border-color: #1F2937 !important; }
-    body.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.4) !important; }
-    body.dark .text-emerald-800, body.dark .text-emerald-700 { color: #34D399 !important; }
-    body.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.16) !important; border-color: rgba(239, 68, 68, 0.4) !important; }
-    body.dark .text-red-800, body.dark .text-red-700 { color: #F87171 !important; }
-    body.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.16) !important; border-color: rgba(245, 158, 11, 0.4) !important; }
+    body.dark .border-slate-300,
+    body.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #232328 !important;
+    }
+
+    /* Fix Upload Dropzone in dark mode */
+    body.dark #wavDropZone {
+      background: rgba(59, 130, 246, 0.06) !important;
+      border-color: rgba(96, 165, 250, 0.35) !important;
+    }
+    body.dark #wavDropZone:hover {
+      background: rgba(59, 130, 246, 0.12) !important;
+      border-color: rgba(96, 165, 250, 0.65) !important;
+    }
+    body.dark #wavLabel { color: #EFF6FF !important; }
+
+    /* Crisp dark-mode chart container */
+    body.dark #diagChartsBox {
+      background: #141418 !important;
+      border-color: #27272A !important;
+      color: #F4F4F5 !important;
+    }
+    body.dark .diag-plot-title { color: #E4E4E7 !important; }
+
+    /* Semantic tints with crisp high-contrast text */
+    body.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.10) !important;
+      border-color: rgba(16, 185, 129, 0.28) !important;
+    }
+    body.dark .text-emerald-900,
+    body.dark .text-emerald-800,
+    body.dark .text-emerald-700,
+    body.dark .text-emerald-600 { color: #34D399 !important; }
+    body.dark #verdictBanner.bg-emerald-50 #verdictSub { color: #A7F3D0 !important; }
+    body.dark #verdictBadge {
+      background: rgba(24, 24, 27, 0.85) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      color: #F4F4F5 !important;
+    }
+
+    body.dark .bg-red-50 {
+      background-color: rgba(239, 68, 68, 0.11) !important;
+      border-color: rgba(239, 68, 68, 0.30) !important;
+    }
+    body.dark .text-red-900,
+    body.dark .text-red-800,
+    body.dark .text-red-700,
+    body.dark .text-red-600 { color: #F87171 !important; }
+    body.dark #verdictBanner.bg-red-50 #verdictSub { color: #FECACA !important; }
+
+    body.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.10) !important;
+      border-color: rgba(245, 158, 11, 0.28) !important;
+    }
+    body.dark .text-amber-900,
     body.dark .text-amber-700 { color: #FBBF24 !important; }
-    body.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.16) !important; border-color: rgba(59, 130, 246, 0.4) !important; }
-    body.dark .text-blue-800, body.dark .text-blue-700 { color: #93C5FD !important; }
-    body.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(99, 102, 241, 0.4) !important; }
-    body.dark .text-indigo-800 { color: #A5B4FC !important; }
+
+    body.dark .bg-blue-50 {
+      background-color: rgba(59, 130, 246, 0.10) !important;
+      border-color: rgba(59, 130, 246, 0.28) !important;
+    }
+    body.dark .text-blue-900,
+    body.dark .text-blue-800,
+    body.dark .text-blue-700,
+    body.dark .text-blue-600 { color: #60A5FA !important; }
+
+    body.dark .bg-indigo-50 {
+      background-color: rgba(99, 102, 241, 0.10) !important;
+      border-color: rgba(99, 102, 241, 0.28) !important;
+    }
+    body.dark .text-indigo-900,
+    body.dark .text-indigo-800,
+    body.dark .text-indigo-700 { color: #A5B4FC !important; }
+
+    body.dark #downloadDropdownMenu {
+      background-color: #18181B !important;
+      border-color: #27272A !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    body.dark #appSidebar::-webkit-scrollbar-thumb,
+    body.dark #mainScrollPane::-webkit-scrollbar-thumb { background-color: #27272A; }
   </style>
 </head>
 <body class="h-screen overflow-hidden">
@@ -199,25 +310,15 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="modelSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">
-            <option value="ae_fan_0db_id_06">ae_fan_0db_id_06</option>
-            <option value="ae_fan_id_00">ae_fan_id_00</option>
-          </select>
-
-          <select id="datasetClipSelect" class="hidden bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm max-w-[230px]" title="Pick a real clip from your local data/ folder">
-            <option value="">Pick dataset clip...</option>
-          </select>
-
-          <label class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer shadow-sm transition">
-            <span id="wavLabel">Upload .wav</span>
-            <input id="wavInput" type="file" accept=".wav,audio/*" class="hidden" />
-          </label>
-
-          <div class="hidden xl:flex items-center gap-3 pl-3 ml-1 border-l border-slate-200 text-[11px] tabular">
-            <div><span class="text-slate-400">INT8:</span> <strong id="hdrSize" class="text-emerald-700">113.9 KB</strong></div>
-            <div><span class="text-slate-400">Latency:</span> <strong id="hdrMs" class="text-slate-900">25 ms</strong></div>
-            <div><span class="text-slate-400">Health:</span> <strong id="hdrHealth" class="text-emerald-600">96.2%</strong></div>
+        <div class="flex items-center gap-4 text-xs tabular">
+          <div class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
+            INT8: <strong id="hdrSize">113.9 KB</strong>
+          </div>
+          <div class="hidden sm:block text-slate-600">
+            Latency: <strong id="hdrMs" class="text-slate-900">25 ms</strong>
+          </div>
+          <div class="hidden sm:block text-slate-600">
+            Health: <strong id="hdrHealth" class="text-emerald-600">96.2%</strong>
           </div>
         </div>
       </header>
@@ -226,6 +327,60 @@
 
         <!-- ==================== TAB 1: DETECT (DEFAULT) ==================== -->
         <section id="panel-detect" class="space-y-4">
+          <!-- Prominent Main Feature: Audio Selection & Upload Panel -->
+          <div class="ui-card p-5 border-blue-200 bg-gradient-to-br from-white via-white to-blue-50/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Inspect Machine Audio</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Choose a trained machine model, then select a MIMII test clip or drop a <code>.wav</code> file to run real-time anomaly detection.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2" id="quickTestBtns">
+                <button id="quickNormalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold cursor-pointer transition">
+                  ▶ Test Normal Clip
+                </button>
+                <button id="quickAbnormalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold cursor-pointer transition">
+                  ▶ Test Abnormal Clip
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+              <!-- Step 1: Model & Dataset Clip -->
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex flex-col justify-between">
+                  <label for="modelSelect" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+                    1. Select Machine Model
+                  </label>
+                  <select id="modelSelect" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs font-bold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="ae_fan_0db_id_06">ae_fan_0db_id_06</option>
+                    <option value="ae_fan_id_00">ae_fan_id_00</option>
+                  </select>
+                  <div class="text-[11px] text-slate-500 mt-1.5">Auto-loads trained weights &amp; 95th-pct threshold.</div>
+                </div>
+
+                <div class="flex flex-col justify-between">
+                  <label for="datasetClipSelect" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+                    2. Pick Dataset Test Clip
+                  </label>
+                  <select id="datasetClipSelect" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs font-semibold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" title="Pick a real clip from your local data/ folder">
+                    <option value="">Loading local MIMII clips...</option>
+                  </select>
+                  <div id="clipCountHint" class="text-[11px] text-slate-500 mt-1.5">Includes held-out normal &amp; abnormal clips.</div>
+                </div>
+              </div>
+
+              <!-- Step 2 (Alt): Prominent Drag & Drop .wav Upload Zone -->
+              <label id="wavDropZone" class="lg:col-span-5 flex flex-col items-center justify-center text-center p-4 rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 hover:border-blue-500 cursor-pointer transition group">
+                <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold shadow-sm mb-2 group-hover:scale-105 transition">
+                  ⬆
+                </div>
+                <div id="wavLabel" class="text-xs font-extrabold text-blue-900">Upload or Drag &amp; Drop a .wav File</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">16 kHz mono/multi-channel WAV · Scored locally offline</div>
+                <input id="wavInput" type="file" accept=".wav,audio/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
           <!-- Clear Verdict Banner -->
           <div id="verdictBanner" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
             <div class="flex items-center gap-3">
@@ -300,17 +455,17 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 rounded-xl border border-slate-200" style="background:#FFFFFF !important;color:#0F172A !important;">
+            <div id="diagChartsBox" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-3.5 rounded-xl border border-slate-200 bg-white">
               <div class="min-w-0">
-                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">1. Log-Mel Spectrogram</div>
+                <div class="diag-plot-title text-xs font-bold text-center text-slate-900 mb-1.5">1. Log-Mel Spectrogram</div>
                 <canvas id="diagMelCanvas" height="210"></canvas>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">2. Where It Sounds Unusual (Error Map)</div>
+                <div class="diag-plot-title text-xs font-bold text-center text-slate-900 mb-1.5">2. Where It Sounds Unusual (Error Map)</div>
                 <canvas id="diagErrCanvas" height="210"></canvas>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-center mb-1.5" style="color:#0F172A !important;">3. Anomaly Score Over Time</div>
+                <div class="diag-plot-title text-xs font-bold text-center text-slate-900 mb-1.5">3. Anomaly Score Over Time</div>
                 <canvas id="diagScoreCanvas" height="210"></canvas>
               </div>
             </div>
@@ -423,9 +578,26 @@
                 <h2 class="text-base font-extrabold text-slate-900">Edge Optimization &amp; ONNX INT8 Telemetry</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Single-thread CPU simulation (<code>intra_op_num_threads=1</code>) and exportable audit reports.</p>
               </div>
-              <div class="flex items-center gap-2">
-                <button id="exportCsvBtn" type="button" class="ctrl-btn">⬇ Export CSV Report</button>
-                <button id="printPdfBtn" type="button" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white cursor-pointer shadow-sm">🖨 Print / Save PDF</button>
+              <div class="relative inline-block text-left" id="downloadMenuWrap">
+                <button id="downloadDropdownBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white cursor-pointer shadow-sm transition">
+                  <span>⬇ Download Report</span>
+                  <span class="text-[10px] opacity-90">▾</span>
+                </button>
+                <div id="downloadDropdownMenu" class="hidden absolute right-0 mt-2 w-52 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-30">
+                  <button id="downloadPdfBtn" type="button" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between">
+                    <span>Download PDF</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-50 text-red-600">.pdf</span>
+                  </button>
+                  <button id="downloadWordBtn" type="button" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between">
+                    <span>Download Word</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">.doc</span>
+                  </button>
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button id="downloadCsvBtn" type="button" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 flex items-center justify-between">
+                    <span>Download CSV</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">.csv</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -526,8 +698,11 @@
         metricsList: [],
         robustnessByTag: {},
         edgeByTag: {},
-        scans: []
+        scans: [],
+        datasetClips: { normal: [], abnormal: [] }
       };
+
+      function isDarkMode() { return document.body.classList.contains("dark"); }
 
       function seeded(i, seed) {
         const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453;
@@ -607,7 +782,7 @@
         const cx = w / 2, cy = h / 2, r = 22;
         ctx.clearRect(0, 0, w, h);
         ctx.lineWidth = 6;
-        ctx.strokeStyle = "#E2E8F0";
+        ctx.strokeStyle = isDarkMode() ? "#27272A" : "#E2E8F0";
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
         ctx.strokeStyle = color; ctx.lineCap = "round";
         ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
@@ -618,7 +793,7 @@
         if (!p) return;
         const { ctx, w, h } = p;
         const padL = 38, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
-        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = isDarkMode() ? "#141418" : "#FFFFFF"; ctx.fillRect(0, 0, w, h);
 
         if (d.mel && d.mel.length && d.mel[0].length) {
           const rows = d.mel.length, cols = d.mel[0].length;
@@ -646,8 +821,8 @@
             }
           }
         }
-        ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
-        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif";
+        ctx.strokeStyle = isDarkMode() ? "#3F3F46" : "#334155"; ctx.strokeRect(padL, padT, pw, ph);
+        ctx.fillStyle = isDarkMode() ? "#A1A1AA" : "#475569"; ctx.font = "9.5px Inter, sans-serif";
         ctx.textAlign = "right";
         ctx.fillText("8 kHz", padL - 4, padT + 9);
         ctx.fillText("4 kHz", padL - 4, padT + ph / 2 + 3);
@@ -661,7 +836,7 @@
         if (!p) return;
         const { ctx, w, h } = p;
         const padL = 38, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
-        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = isDarkMode() ? "#141418" : "#FFFFFF"; ctx.fillRect(0, 0, w, h);
 
         if (d.emap && d.emap.length && d.emap[0].length) {
           const rows = d.emap.length, cols = d.emap[0].length;
@@ -687,8 +862,8 @@
             }
           }
         }
-        ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
-        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif";
+        ctx.strokeStyle = isDarkMode() ? "#3F3F46" : "#334155"; ctx.strokeRect(padL, padT, pw, ph);
+        ctx.fillStyle = isDarkMode() ? "#A1A1AA" : "#475569"; ctx.font = "9.5px Inter, sans-serif";
         ctx.textAlign = "right";
         ctx.fillText("64", padL - 4, padT + 9);
         ctx.fillText("32", padL - 4, padT + ph / 2 + 3);
@@ -702,14 +877,14 @@
         if (!p) return;
         const { ctx, w, h } = p;
         const padL = 40, padB = 24, padT = 8, pw = w - padL - 8, ph = h - padB - padT;
-        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = isDarkMode() ? "#141418" : "#FFFFFF"; ctx.fillRect(0, 0, w, h);
 
         const series = d.frame_scores && d.frame_scores.length > 1 ? d.frame_scores : null;
         const maxV = series ? Math.max(d.thr * 1.25, ...series) * 1.08 : Math.max(1.0, d.thr * 1.35);
         const minV = series ? Math.max(0, Math.min(...series) * 0.85) : 0;
         const toY = (v) => padT + ph * (1 - Math.max(0, Math.min(1, (v - minV) / Math.max(1e-6, maxV - minV))));
 
-        ctx.strokeStyle = "#334155"; ctx.strokeRect(padL, padT, pw, ph);
+        ctx.strokeStyle = isDarkMode() ? "#3F3F46" : "#334155"; ctx.strokeRect(padL, padT, pw, ph);
 
         const thrY = toY(d.thr);
         ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
@@ -730,7 +905,7 @@
         }
         ctx.stroke();
 
-        ctx.fillStyle = "#475569"; ctx.font = "9.5px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillStyle = isDarkMode() ? "#A1A1AA" : "#475569"; ctx.font = "9.5px Inter, sans-serif"; ctx.textAlign = "right";
         ctx.fillText(maxV.toFixed(2), padL - 4, padT + 9);
         ctx.fillText(((maxV + minV) / 2).toFixed(2), padL - 4, padT + ph / 2 + 3);
         ctx.fillText(minV.toFixed(2), padL - 4, padT + ph);
@@ -873,8 +1048,8 @@
           ctx.clearRect(0, 0, w, h);
 
           // Y-axis gridlines
-          ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
-          ctx.fillStyle = "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
+          ctx.strokeStyle = isDarkMode() ? "#27272A" : "#E2E8F0"; ctx.lineWidth = 1;
+          ctx.fillStyle = isDarkMode() ? "#A1A1AA" : "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
           [0, 0.25, 0.5, 0.75, 1.0].forEach((t) => {
             const y = padT + ph * (1 - t);
             ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
@@ -897,12 +1072,12 @@
             ctx.fillStyle = "#94A3B8";
             ctx.fillRect(x2, padT + ph - h2, bw, h2);
 
-            ctx.fillStyle = "#1E3A8A"; ctx.font = "bold 9.5px Inter, sans-serif"; ctx.textAlign = "center";
+            ctx.fillStyle = isDarkMode() ? "#93C5FD" : "#1E3A8A"; ctx.font = "bold 9.5px Inter, sans-serif"; ctx.textAlign = "center";
             ctx.fillText(ae.toFixed(2), x1 + bw / 2, padT + ph - h1 - 4);
 
             // Clean two-line X label
             const tag = r.machine === "fan_0db" ? "0dB" : (r.machine === "fan" ? "-6dB" : r.machine);
-            ctx.fillStyle = "#334155"; ctx.font = "bold 9.5px Inter, sans-serif";
+            ctx.fillStyle = isDarkMode() ? "#E4E4E7" : "#334155"; ctx.font = "bold 9.5px Inter, sans-serif";
             ctx.fillText(r.train_id.replace("id_", "#"), cx, h - 22);
             ctx.fillStyle = "#64748B"; ctx.font = "9px Inter, sans-serif";
             ctx.fillText(tag, cx, h - 10);
@@ -924,8 +1099,8 @@
             const blVals = snrs.map((s) => rob[s].baseline_roc_auc || 0);
             ctx.clearRect(0, 0, w, h);
 
-            ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
-            ctx.fillStyle = "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
+            ctx.strokeStyle = isDarkMode() ? "#27272A" : "#E2E8F0"; ctx.lineWidth = 1;
+            ctx.fillStyle = isDarkMode() ? "#A1A1AA" : "#64748B"; ctx.font = "10px Inter, sans-serif"; ctx.textAlign = "right";
             [0.4, 0.6, 0.8, 1.0].forEach((t) => {
               const y = padT + ph * (1 - (t - 0.35) / 0.65);
               ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
@@ -955,7 +1130,7 @@
             drawSeries(aeVals, "#16A34A", -8);
             drawSeries(blVals, "#F59E0B", 14);
 
-            ctx.fillStyle = "#334155"; ctx.font = "bold 10px Inter, sans-serif"; ctx.textAlign = "center";
+            ctx.fillStyle = isDarkMode() ? "#E4E4E7" : "#334155"; ctx.font = "bold 10px Inter, sans-serif"; ctx.textAlign = "center";
             snrs.forEach((s, i) => {
               const x = padL + (i / Math.max(snrs.length - 1, 1)) * pw;
               ctx.fillText(s, x, h - 10);
@@ -1055,36 +1230,47 @@
 
       async function loadDatasetClips() {
         const sel = document.getElementById("datasetClipSelect");
+        const hint = document.getElementById("clipCountHint");
+        const qNorm = document.getElementById("quickNormalBtn");
+        const qAbn = document.getElementById("quickAbnormalBtn");
         if (!sel) return;
         const m = state.modelKey.match(/^ae_(.+)_(id_\d+)$/);
         const machine = m ? m[1] : "fan";
         const id = m ? m[2] : "id_00";
         try {
           const res = await fetch(`${API_BASE}/api/dataset?machine=${encodeURIComponent(machine)}&id=${encodeURIComponent(id)}`);
-          if (!res.ok) return;
+          if (!res.ok) throw new Error("No dataset");
           const ds = await res.json();
           const norm = ds.normal || [];
           const abn = ds.abnormal || [];
+          state.datasetClips = { normal: norm, abnormal: abn };
           if (!norm.length && !abn.length) {
-            sel.classList.add("hidden");
+            sel.innerHTML = `<option value="">No local clips found — upload a .wav file</option>`;
+            if (hint) hint.textContent = "Use the upload box on the right to inspect any .wav.";
+            if (qNorm) qNorm.disabled = true;
+            if (qAbn) qAbn.disabled = true;
             return;
           }
           sel.innerHTML = [
-            `<option value="">Pick ${machine} ${id} clip...</option>`,
+            `<option value="">Select ${machine} ${id} clip...</option>`,
             ...(abn.length ? [`<optgroup label="Abnormal (${abn.length})">`, ...abn.slice(0, 60).map((p) => `<option value="${p}">[ABNORMAL] ${p.split("/").pop()}</option>`), `</optgroup>`] : []),
             ...(norm.length ? [`<optgroup label="Normal (${norm.length})">`, ...norm.slice(0, 60).map((p) => `<option value="${p}">[NORMAL] ${p.split("/").pop()}</option>`), `</optgroup>`] : [])
           ].join("");
-          sel.classList.remove("hidden");
+          if (hint) hint.textContent = `${abn.length} abnormal & ${norm.length} normal clips ready.`;
+          if (qNorm) qNorm.disabled = norm.length === 0;
+          if (qAbn) qAbn.disabled = abn.length === 0;
         } catch (_) {
-          sel.classList.add("hidden");
+          state.datasetClips = { normal: [], abnormal: [] };
+          sel.innerHTML = `<option value="">Dataset unavailable — upload a .wav file</option>`;
+          if (hint) hint.textContent = "Start FastAPI backend or upload a .wav file.";
         }
       }
 
-      document.getElementById("datasetClipSelect").addEventListener("change", async (e) => {
-        const relPath = e.target.value;
+      async function scoreDatasetClip(relPath) {
         if (!relPath) return;
         const lbl = document.getElementById("wavLabel");
-        lbl.textContent = "Scoring...";
+        const prevText = lbl ? lbl.textContent : "";
+        if (lbl) lbl.textContent = "Scoring dataset clip...";
         try {
           const res = await fetch(`${API_BASE}/api/score_path`, {
             method: "POST",
@@ -1117,19 +1303,20 @@
             hz: Number(data.dominant_hz) || 1040
           });
           if (state.scans.length > 10) state.scans.pop();
+          const sel = document.getElementById("datasetClipSelect");
+          if (sel) sel.value = relPath;
           switchView("detect");
         } catch (_) {
           // keep UI responsive
         } finally {
-          lbl.textContent = "Upload .wav";
+          if (lbl) lbl.textContent = "Upload or Drag & Drop a .wav File";
         }
-      });
+      }
 
-      document.getElementById("wavInput").addEventListener("change", async (e) => {
-        const f = e.target.files && e.target.files[0];
+      async function scoreUploadedFile(f) {
         if (!f) return;
         const lbl = document.getElementById("wavLabel");
-        lbl.textContent = "Scoring...";
+        if (lbl) lbl.textContent = `Scoring ${f.name}...`;
         try {
           const fd = new FormData();
           fd.append("file", f);
@@ -1161,50 +1348,318 @@
           if (state.scans.length > 10) state.scans.pop();
           switchView("detect");
         } catch (_) {
-          alert("Could not reach FastAPI backend at /api/score. Make sure uvicorn app.main:app is running.");
+          alert("Could not reach FastAPI backend at /api/score. Make sure uvicorn app.api:app is running.");
         } finally {
-          lbl.textContent = "Upload .wav";
-          e.target.value = "";
+          if (lbl) lbl.textContent = "Upload or Drag & Drop a .wav File";
+        }
+      }
+
+      document.getElementById("datasetClipSelect").addEventListener("change", (e) => {
+        if (e.target.value) scoreDatasetClip(e.target.value);
+      });
+
+      document.getElementById("quickNormalBtn").addEventListener("click", () => {
+        const list = state.datasetClips.normal || [];
+        if (!list.length) return;
+        const pick = list[Math.floor(Math.random() * Math.min(list.length, 60))];
+        scoreDatasetClip(pick);
+      });
+
+      document.getElementById("quickAbnormalBtn").addEventListener("click", () => {
+        const list = state.datasetClips.abnormal || [];
+        if (!list.length) return;
+        const pick = list[Math.floor(Math.random() * Math.min(list.length, 60))];
+        scoreDatasetClip(pick);
+      });
+
+      document.getElementById("wavInput").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) await scoreUploadedFile(f);
+        e.target.value = "";
+      });
+
+      const dropZone = document.getElementById("wavDropZone");
+      if (dropZone) {
+        ["dragenter", "dragover"].forEach((evt) => {
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.add("border-blue-600", "bg-blue-100/70");
+          });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("border-blue-600", "bg-blue-100/70");
+          });
+        });
+        dropZone.addEventListener("drop", async (e) => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) await scoreUploadedFile(f);
+        });
+      }
+
+      // Download Report dropdown toggle
+      const dlWrap = document.getElementById("downloadMenuWrap");
+      const dlBtn = document.getElementById("downloadDropdownBtn");
+      const dlMenu = document.getElementById("downloadDropdownMenu");
+      if (dlBtn && dlMenu) {
+        dlBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dlMenu.classList.toggle("hidden");
+        });
+        document.addEventListener("click", (e) => {
+          if (dlWrap && !dlWrap.contains(e.target)) dlMenu.classList.add("hidden");
+        });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Zero-dependency offline PDF 1.4 fallback writer (in case CDN is unavailable)
+      function buildOfflinePdfBlob(lines) {
+        const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)").replace(/[^\x20-\x7E]/g, " ");
+        const cmds = ["BT", "/F1 11 Tf", "50 760 Td", "15 TL"];
+        lines.slice(0, 44).forEach((ln, idx) => {
+          cmds.push(idx === 0 ? `(${esc(ln)}) Tj` : `T* (${esc(ln)}) Tj`);
+        });
+        cmds.push("ET");
+        const stream = cmds.join("\n");
+        const objs = [
+          "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
+          "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
+          "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj",
+          "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
+          `5 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
+        ];
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        objs.forEach((o) => {
+          offsets.push(pdf.length);
+          pdf += o + "\n";
+        });
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i <= objs.length; i++) {
+          pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+        }
+        pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+        return new Blob([pdf], { type: "application/pdf" });
+      }
+
+      // 1) Direct PDF Download (.pdf) — no print dialog
+      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+        if (dlMenu) dlMenu.classList.add("hidden");
+        const d = activeData();
+        const isAnom = d.score > d.thr;
+        const bestEdge = getBestEdgeRecord();
+        const nowStr = new Date().toLocaleString();
+
+        if (window.jspdf && window.jspdf.jsPDF) {
+          const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
+          doc.setFillColor(37, 99, 235);
+          doc.rect(0, 0, 595, 68, "F");
+          doc.setTextColor(255, 255, 255);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(18);
+          doc.text("SonicGuard — Acoustic Anomaly Report", 40, 34);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          doc.text(`Generated: ${nowStr}   |   Active Model: ${state.modelKey}`, 40, 52);
+
+          doc.setTextColor(15, 23, 42);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(12);
+          doc.text("1. Current Inspection Summary", 40, 96);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          doc.text(`Status: ${isAnom ? "ANOMALY DETECTED" : "NORMAL"}   |   Score: ${d.score.toFixed(4)} / ${d.thr.toFixed(4)} Thr   |   Health: ${d.health.toFixed(1)}%   |   Peak Band: ~${d.hz} Hz`, 40, 114);
+
+          let yPos = 136;
+          if (typeof doc.autoTable === "function") {
+            const metricRows = (state.metricsList || []).map((r) => {
+              const ae = r.autoencoder.roc_auc || 0;
+              const p = r.autoencoder["pauc_0.1"] || 0;
+              const bl = r.baseline_mfcc_isolation_forest.roc_auc || 0;
+              const gain = ae - bl;
+              return [
+                r.machine === "fan_0db" ? "0 dB Fan" : (r.machine === "fan" ? "-6 dB Fan" : r.machine),
+                r.train_id,
+                String(r.n_test_clips),
+                ae.toFixed(4),
+                p.toFixed(4),
+                bl.toFixed(4),
+                `${gain >= 0 ? "+" : ""}${gain.toFixed(4)}`
+              ];
+            });
+            if (metricRows.length) {
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(12);
+              doc.text("2. Model Evaluation Benchmarks (MIMII Fan)", 40, yPos);
+              doc.autoTable({
+                startY: yPos + 8,
+                head: [["Dataset", "ID", "Clips", "AE ROC-AUC", "AE pAUC", "Baseline AUC", "Gain"]],
+                body: metricRows,
+                styles: { fontSize: 9, cellPadding: 5 },
+                headStyles: { fillColor: [37, 99, 235] }
+              });
+              yPos = doc.lastAutoTable.finalY + 24;
+            }
+
+            const edgeRows = Object.keys(state.edgeByTag || {}).map((k) => {
+              const e = state.edgeByTag[k];
+              return [
+                k,
+                (e.parameters || 0).toLocaleString(),
+                `${e.onnx_fp32_kb} KB`,
+                `${e.onnx_int8_kb} KB`,
+                `${e.model_latency_ms_per_10s_clip_fp32_1thread} ms`,
+                `${e.model_latency_ms_per_10s_clip_int8_1thread} ms`,
+                e.mean_score_drift_int8_vs_fp32_on_random_input != null
+                  ? Number(e.mean_score_drift_int8_vs_fp32_on_random_input).toFixed(5)
+                  : "-"
+              ];
+            });
+            if (edgeRows.length) {
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(12);
+              doc.text("3. Edge Export & ONNX INT8 Telemetry", 40, yPos);
+              doc.autoTable({
+                startY: yPos + 8,
+                head: [["Model Tag", "Params", "ONNX FP32", "ONNX INT8", "FP32 (1T)", "INT8 (1T)", "Drift"]],
+                body: edgeRows,
+                styles: { fontSize: 9, cellPadding: 5 },
+                headStyles: { fillColor: [5, 150, 105] }
+              });
+            }
+          }
+          doc.save("sonicguard_report.pdf");
+        } else {
+          const lines = [
+            "SonicGuard - Edge Acoustic Anomaly Report",
+            `Generated: ${nowStr} | Model: ${state.modelKey}`,
+            `Status: ${isAnom ? "ANOMALY" : "NORMAL"} | Score: ${d.score.toFixed(4)} / ${d.thr.toFixed(4)} | Health: ${d.health.toFixed(1)}%`,
+            bestEdge ? `ONNX INT8: ${bestEdge.onnx_int8_kb} KB | Latency (1T): ${bestEdge.model_latency_ms_per_10s_clip_int8_1thread} ms | Params: ${bestEdge.parameters}` : "",
+            "",
+            "Model Evaluation Results (Dataset | ID | AE AUC | Baseline AUC | Gain):",
+            ...(state.metricsList || []).map((r) => {
+              const ae = r.autoencoder.roc_auc || 0;
+              const bl = r.baseline_mfcc_isolation_forest.roc_auc || 0;
+              return `  ${r.machine} ${r.train_id}: AE=${ae.toFixed(4)}, Baseline=${bl.toFixed(4)}, Gain=${(ae - bl >= 0 ? "+" : "")}${(ae - bl).toFixed(4)}`;
+            })
+          ];
+          triggerBlobDownload(buildOfflinePdfBlob(lines), "sonicguard_report.pdf");
         }
       });
 
-      document.getElementById("exportCsvBtn").addEventListener("click", async () => {
+      // 2) Direct Word Document Download (.doc)
+      document.getElementById("downloadWordBtn").addEventListener("click", () => {
+        if (dlMenu) dlMenu.classList.add("hidden");
+        const d = activeData();
+        const isAnom = d.score > d.thr;
+        const nowStr = new Date().toLocaleString();
+
+        const metricRows = (state.metricsList || []).map((r) => {
+          const ae = r.autoencoder.roc_auc || 0;
+          const p = r.autoencoder["pauc_0.1"] || 0;
+          const bl = r.baseline_mfcc_isolation_forest.roc_auc || 0;
+          const gain = ae - bl;
+          const dsName = r.machine === "fan_0db" ? "0 dB Fan" : (r.machine === "fan" ? "-6 dB Fan" : r.machine);
+          return `<tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${dsName}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${r.train_id}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${r.n_test_clips}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;color:#1d4ed8;">${ae.toFixed(4)}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${p.toFixed(4)}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${bl.toFixed(4)}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;color:#059669;">${gain >= 0 ? "+" : ""}${gain.toFixed(4)}</td>
+          </tr>`;
+        }).join("");
+
+        const edgeRows = Object.keys(state.edgeByTag || {}).map((k) => {
+          const e = state.edgeByTag[k];
+          const drift = e.mean_score_drift_int8_vs_fp32_on_random_input != null
+            ? Number(e.mean_score_drift_int8_vs_fp32_on_random_input).toFixed(5)
+            : "-";
+          return `<tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${k}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${(e.parameters || 0).toLocaleString()}</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${e.onnx_fp32_kb} KB</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;color:#047857;">${e.onnx_int8_kb} KB</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${e.model_latency_ms_per_10s_clip_fp32_1thread} ms</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;font-weight:bold;color:#1d4ed8;">${e.model_latency_ms_per_10s_clip_int8_1thread} ms</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">${drift}</td>
+          </tr>`;
+        }).join("");
+
+        const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:w="urn:schemas-microsoft-com:office:word"
+          xmlns="http://www.w3.org/TR/REC-html40">
+          <head><meta charset="utf-8"><title>SonicGuard Report</title></head>
+          <body style="font-family:Calibri,Arial,sans-serif;color:#0f172a;">
+            <h1 style="color:#1d4ed8;margin-bottom:4px;">SonicGuard — Edge Acoustic Anomaly Report</h1>
+            <p style="font-size:11pt;color:#475569;margin-top:0;">Generated: ${nowStr} | Active Model: <b>${state.modelKey}</b></p>
+            <p style="font-size:11pt;">
+              <b>Status:</b> <span style="color:${isAnom ? "#dc2626" : "#16a34a"};font-weight:bold;">${isAnom ? "ANOMALY DETECTED" : "NORMAL"}</span> &nbsp;|&nbsp;
+              <b>Score:</b> ${d.score.toFixed(4)} / ${d.thr.toFixed(4)} Thr &nbsp;|&nbsp;
+              <b>Health:</b> ${d.health.toFixed(1)}% &nbsp;|&nbsp;
+              <b>Dominant Band:</b> ~${d.hz} Hz
+            </p>
+            <h2 style="color:#0f172a;font-size:13pt;margin-top:18px;">1. Model Evaluation Benchmarks (MIMII Fan)</h2>
+            <table style="width:100%;border-collapse:collapse;font-size:10pt;">
+              <thead>
+                <tr style="background:#eff6ff;">
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Dataset</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">ID</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Clips</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">AE ROC-AUC</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">AE pAUC (0.1)</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Baseline AUC</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Gain</th>
+                </tr>
+              </thead>
+              <tbody>${metricRows || '<tr><td colspan="7" style="padding:6px;border:1px solid #cbd5e1;">No evaluation metrics loaded.</td></tr>'}</tbody>
+            </table>
+            <h2 style="color:#0f172a;font-size:13pt;margin-top:18px;">2. Edge Export &amp; ONNX INT8 Telemetry</h2>
+            <table style="width:100%;border-collapse:collapse;font-size:10pt;">
+              <thead>
+                <tr style="background:#ecfdf5;">
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Model Tag</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Params</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">ONNX FP32</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">ONNX INT8</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">FP32 (1T)</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">INT8 (1T)</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Score Drift</th>
+                </tr>
+              </thead>
+              <tbody>${edgeRows || '<tr><td colspan="7" style="padding:6px;border:1px solid #cbd5e1;">No edge telemetry loaded.</td></tr>'}</tbody>
+            </table>
+          </body></html>`;
+
+        const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+        triggerBlobDownload(blob, "sonicguard_report.doc");
+      });
+
+      // 3) Direct CSV Download (.csv)
+      document.getElementById("downloadCsvBtn").addEventListener("click", async () => {
+        if (dlMenu) dlMenu.classList.add("hidden");
         try {
           const res = await fetch(`${API_BASE}/api/report?format=csv`);
           if (!res.ok) throw new Error("API error");
           const blob = await res.blob();
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = "sonicguard_report.csv";
-          a.click();
+          triggerBlobDownload(blob, "sonicguard_report.csv");
         } catch (_) {
           const csv = "status,clip,score,threshold,peak_hz\n" +
             state.scans.map((s) => `${s.isAnom ? "Anomaly" : "Normal"},${s.label},${s.score.toFixed(4)},${s.thr.toFixed(4)},${s.hz}`).join("\n");
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-          a.download = "sonicguard_scans.csv";
-          a.click();
-        }
-      });
-
-      document.getElementById("printPdfBtn").addEventListener("click", () => {
-        const d = activeData();
-        const isAnom = d.score > d.thr;
-        const rows = (state.metricsList || []).map((r) =>
-          `<tr><td style="padding:6px;border:1px solid #cbd5e1">${r.machine}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.train_id}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.autoencoder.roc_auc.toFixed(4)}</td><td style="padding:6px;border:1px solid #cbd5e1">${r.baseline_mfcc_isolation_forest.roc_auc.toFixed(4)}</td></tr>`
-        ).join("");
-        const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:780px;margin:0 auto;padding:24px;color:#0f172a">
-          <h1 style="margin:0 0 6px;font-size:20px">SonicGuard — Edge Acoustic Anomaly Report</h1>
-          <p style="margin:0 0 14px;font-size:12px;color:#475569">Active Model: ${state.modelKey} | Status: <strong style="color:${isAnom ? "#dc2626" : "#16a34a"}">${isAnom ? "ANOMALY" : "NORMAL"}</strong> | Score: ${d.score.toFixed(4)} / ${d.thr.toFixed(4)}</p>
-          <table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Dataset</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">ID</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">AE ROC-AUC</th><th style="padding:6px;border:1px solid #cbd5e1;text-align:left">Baseline AUC</th></tr></thead><tbody>${rows}</tbody></table>
-        </div>`;
-        const win = window.open("", "_blank", "width=880,height=680");
-        if (win) {
-          win.document.open();
-          win.document.write(`<!DOCTYPE html><html><head><title>SonicGuard Report</title></head><body>${html}</body></html>`);
-          win.document.close();
-          win.focus();
-          setTimeout(() => win.print(), 250);
+          triggerBlobDownload(new Blob([csv], { type: "text/csv;charset=utf-8" }), "sonicguard_scans.csv");
         }
       });
 
